@@ -1,0 +1,84 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion } from "motion/react";
+import { BlurText } from "@/components/BlurText";
+import { MagneticButton } from "@/components/MagneticButton";
+import { ReactiveGrid } from "@/components/ReactiveGrid";
+import { WaveArcs } from "@/components/WaveArcs";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+
+export function Hero() {
+  const reducedMotion = useReducedMotion();
+  const [loaded, setLoaded] = useState(reducedMotion);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const timer = window.setTimeout(() => setLoaded(true), 120);
+    return () => window.clearTimeout(timer);
+  }, [reducedMotion]);
+
+  return (
+    <section
+      id="hero"
+      className="relative flex min-h-screen items-center overflow-hidden border-b border-[var(--border)]"
+    >
+      <div className="absolute inset-0 bg-[var(--background)]" />
+      <WaveArcs intensity={0.9} />
+      <ReactiveGrid density={56} opacity={0.5} className="opacity-60 md:opacity-80" />
+
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[var(--hero-gradient)] to-[var(--background)]" />
+
+      <div className="section-container relative z-10 py-32 md:py-40">
+        <motion.p
+          className="label-text mb-6 text-[var(--accent-green)]"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: loaded ? 1 : 0, y: loaded ? 0 : 12 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
+          Cybersecurity Student // AI/ML
+        </motion.p>
+
+        <BlurText
+          as="h1"
+          text="SECURING THE DIGITAL FUTURE."
+          inView={loaded}
+          className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl"
+        />
+
+        <motion.p
+          className="mt-8 max-w-2xl text-base leading-relaxed text-[var(--muted)] md:text-lg"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: loaded ? 1 : 0, y: loaded ? 0 : 16 }}
+          transition={{ duration: 0.7, delay: 0.45 }}
+        >
+          I work on security, systems, and AI/ML projects — mostly through hands-on learning
+          and building.
+        </motion.p>
+
+        <motion.div
+          className="mt-10 flex flex-wrap gap-4"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: loaded ? 1 : 0, y: loaded ? 0 : 16 }}
+          transition={{ duration: 0.7, delay: 0.65 }}
+        >
+          <MagneticButton href="#projects" variant="primary">
+            View My Work
+          </MagneticButton>
+          <MagneticButton href="#contact" variant="secondary">
+            Contact Me
+          </MagneticButton>
+        </motion.div>
+
+        <motion.p
+          className="mt-16 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: loaded ? 1 : 0 }}
+          transition={{ duration: 0.8, delay: 0.9 }}
+        >
+          Open to internships and technical collaborations
+        </motion.p>
+      </div>
+    </section>
+  );
+}
