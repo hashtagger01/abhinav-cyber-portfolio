@@ -40,6 +40,17 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
   },
   {
     id: "02",
+    title: "SOC Log & Threat Analyzer",
+    category: "Cybersecurity",
+    description:
+      "Zero-dependency Python triage CLI detecting SSH brute-force/compromise chains, HTTP SQLi/XSS/traversal probes, and ArxOS eBPF syscall anomalies with MITRE ATT&CK tags.",
+    status: "SHIPPED",
+    link: "https://github.com/hashtagger01/soc-log-analyzer",
+    linkLabel: "GitHub Repo",
+    enabled: true,
+  },
+  {
+    id: "03",
     title: "Hardened Security Portfolio",
     category: "Cybersecurity",
     description:
@@ -51,7 +62,7 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     enabled: true,
   },
   {
-    id: "03",
+    id: "04",
     title: "India Property Intelligence",
     category: "AI/ML",
     description:
@@ -62,7 +73,7 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     enabled: true,
   },
   {
-    id: "04",
+    id: "05",
     title: "RF Signal & Connectome Benchmark",
     category: "RF & Research",
     description:
@@ -73,7 +84,7 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     enabled: true,
   },
   {
-    id: "05",
+    id: "06",
     title: "3D Hand-Gesture Controller",
     category: "AI/ML",
     description:
@@ -96,7 +107,7 @@ export const SKILL_CATEGORIES = [
       "Linux (Alpine & Ubuntu)",
       "AppArmor MAC & sysctl",
       "eBPF (libbpf)",
-      "Network Recon & VAPT",
+      "SOC Triage & Log Analysis",
       "Nmap, Wireshark, Burp Suite",
     ],
   },
@@ -125,6 +136,215 @@ export const SKILL_CATEGORIES = [
     ],
   },
 ] as const;
+
+export type CertificateCategory =
+  | "Cybersecurity"
+  | "Containers & Data"
+  | "Software Dev"
+  | "AI & Tooling";
+
+export type CertificateItem = {
+  id: string;
+  title: string;
+  issuer: string;
+  issued: string;
+  category: CertificateCategory;
+  credentialId: string;
+  verifyUrl: string;
+};
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: "cert-01",
+    title: "Career Essentials in Cybersecurity by Microsoft and LinkedIn",
+    issuer: "Microsoft & LinkedIn",
+    issued: "Sep 2026",
+    category: "Cybersecurity",
+    credentialId: "4209fe350be6eea8af34ecca31dba4a49164c8bfa571e6acb8c341b359c2ac79",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/4209fe350be6eea8af34ecca31dba4a49164c8bfa571e6acb8c341b359c2ac79/",
+  },
+  {
+    id: "cert-02",
+    title: "Cybersecurity Foundations",
+    issuer: "LinkedIn Learning",
+    issued: "Sep 2026",
+    category: "Cybersecurity",
+    credentialId: "78928b121056e578f4aa16ae06d3e054658252f1a43495d0f071deccf6657985",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/78928b121056e578f4aa16ae06d3e054658252f1a43495d0f071deccf6657985/",
+  },
+  {
+    id: "cert-03",
+    title: "The Cybersecurity Threat Landscape",
+    issuer: "LinkedIn Learning",
+    issued: "Sep 2026",
+    category: "Cybersecurity",
+    credentialId: "72b630848d419093f0605d5c7dd0b422448e586f46baea4b740cdd5dcc62e654",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/72b630848d419093f0605d5c7dd0b422448e586f46baea4b740cdd5dcc62e654/",
+  },
+  {
+    id: "cert-04",
+    title: "Cybersecurity Awareness: Cybersecurity Terminology",
+    issuer: "LinkedIn Learning",
+    issued: "Sep 2026",
+    category: "Cybersecurity",
+    credentialId: "d44dccc20aa03e8be125eb92c85492d8b6b765145e047c88a2246c209d6f09d3",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/d44dccc20aa03e8be125eb92c85492d8b6b765145e047c88a2246c209d6f09d3/",
+  },
+  {
+    id: "cert-05",
+    title: "Learning Docker",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "Containers & Data",
+    credentialId: "c24538bfc52787c1337f1aabce0b80db99de6157c02d9cfe8a301a316b369848",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/c24538bfc52787c1337f1aabce0b80db99de6157c02d9cfe8a301a316b369848/",
+  },
+  {
+    id: "cert-06",
+    title: "Learning Docker Compose",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "Containers & Data",
+    credentialId: "a6ee791a0ca4924c6208aae3361c12acc3dfc7c881e06aa3129c0072cdd1b815",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/a6ee791a0ca4924c6208aae3361c12acc3dfc7c881e06aa3129c0072cdd1b815/",
+  },
+  {
+    id: "cert-07",
+    title: "Docker: Your First Project",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "Containers & Data",
+    credentialId: "312e9d2985bf9899ab20bcdc30cec6d7a2afd55f6250ed9a6ce10fc7751f529f",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/312e9d2985bf9899ab20bcdc30cec6d7a2afd55f6250ed9a6ce10fc7751f529f/",
+  },
+  {
+    id: "cert-08",
+    title: "Intro to Snowflake for Devs, Data Scientists, Data Engineers",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "Containers & Data",
+    credentialId: "0c6eb34b36a8aff84b9fa90cbd1389e495a469d1f559c66a11fb5968d2c8018e",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/0c6eb34b36a8aff84b9fa90cbd1389e495a469d1f559c66a11fb5968d2c8018e/",
+  },
+  {
+    id: "cert-09",
+    title: "Career Essentials in Software Development by Microsoft and LinkedIn",
+    issuer: "Microsoft & LinkedIn",
+    issued: "Dec 2026",
+    category: "Software Dev",
+    credentialId: "fc78499f03ef97f5fad1d3ec5a94b52350409d9967fb8c55d4fa639c9d42896d",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/fc78499f03ef97f5fad1d3ec5a94b52350409d9967fb8c55d4fa639c9d42896d/",
+  },
+  {
+    id: "cert-10",
+    title: "Programming Foundations: Fundamentals",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "Software Dev",
+    credentialId: "ef9156c2a0c4b69981c85f2f06a874de5d6b90a2dd18ad25a12fb042b21d278",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/ef9156c2a0c4b69981c85f2f06a874de5d6b90a2dd18ad25a12fb042b21d278/",
+  },
+  {
+    id: "cert-11",
+    title: "Programming Foundations: Beyond the Fundamentals",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "Software Dev",
+    credentialId: "3f716c173237a1a51c6f092e48ee1ffd6d7a085fafc04a54a35bc9d1f39d3669",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/3f716c173237a1a51c6f092e48ee1ffd6d7a085fafc04a54a35bc9d1f39d3669/",
+  },
+  {
+    id: "cert-12",
+    title: "Programming Foundations: Object-Oriented Design",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "Software Dev",
+    credentialId: "7dfb5211d9ef818e22614449564707e3f847ffb1cfbab1acf1427bb4a047948e",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/7dfb5211d9ef818e22614449564707e3f847ffb1cfbab1acf1427bb4a047948e/",
+  },
+  {
+    id: "cert-13",
+    title: "Introduction to Career Skills in Software Development",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "Software Dev",
+    credentialId: "5441cdc9f3bee4163ca82c4ad50c4bda740ec5f147f05a7318ec68c07b477fe2",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/5441cdc9f3bee4163ca82c4ad50c4bda740ec5f147f05a7318ec68c07b477fe2/",
+  },
+  {
+    id: "cert-14",
+    title: "Introduction to Gen AI with Snowflake",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "AI & Tooling",
+    credentialId: "d271d2cb10b4c9c863972d5f7f1fdfc002ae2f0c213d86b2303adecedcff7a8c",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/d271d2cb10b4c9c863972d5f7f1fdfc002ae2f0c213d86b2303adecedcff7a8c/",
+  },
+  {
+    id: "cert-15",
+    title: "Career Essentials in GitHub Copilot Professional Certificate",
+    issuer: "GitHub",
+    issued: "Dec 2026",
+    category: "AI & Tooling",
+    credentialId: "afa25b4bc60deec59e2ee48ae46d74752febb8011d7aa93be6d9ca82b990309b",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/afa25b4bc60deec59e2ee48ae46d74752febb8011d7aa93be6d9ca82b990309b/",
+  },
+  {
+    id: "cert-16",
+    title: "Responsible GitHub Copilot: Creating Reliable Code Ethically",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "AI & Tooling",
+    credentialId: "a8dad891474692272ba4fc9f9f7ceadb6d35829c2ea6c2f6bb087508434a63e3",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/a8dad891474692272ba4fc9f9f7ceadb6d35829c2ea6c2f6bb087508434a63e3/",
+  },
+  {
+    id: "cert-17",
+    title: "Supercharge the Development Process with GitHub Extensions for Copilot Chat",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "AI & Tooling",
+    credentialId: "48753a998bfa064d34326f2da637687d43e3246daad44aa6dd83e248cd5c1ebb",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/48753a998bfa064d34326f2da637687d43e3246daad44aa6dd83e248cd5c1ebb/",
+  },
+  {
+    id: "cert-18",
+    title: "Refactoring with GitHub Copilot",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "AI & Tooling",
+    credentialId: "653444030d544c3c1e1d1b400f57bc2c70045aa7863e44bba4b8accc05736f93",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/653444030d544c3c1e1d1b400f57bc2c70045aa7863e44bba4b8accc05736f93/",
+  },
+  {
+    id: "cert-19",
+    title: "AI Pair Programming with GitHub Copilot",
+    issuer: "LinkedIn Learning",
+    issued: "Dec 2026",
+    category: "AI & Tooling",
+    credentialId: "197133bdd19a095987c10012dd16b9d05c86d51dbc349fee2e1d57dd68d53db8",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/197133bdd19a095987c10012dd16b9d05c86d51dbc349fee2e1d57dd68d53db8/",
+  },
+];
 
 export type JourneyItem = {
   period: string;
@@ -177,15 +397,15 @@ export const BUILDING_ITEMS = [
   },
   {
     id: "02",
-    label: "Application Security",
+    label: "SOC Triage Automation",
     description:
-      "Practicing defensive web security controls, strict CSP design, input validation, and vulnerability reporting.",
+      "Extending soc-log-analyzer detection rules across Linux auth logs, web traffic, and eBPF event streams.",
   },
   {
     id: "03",
-    label: "Security Tooling in Python & C",
+    label: "Application Security",
     description:
-      "Writing lightweight network, log-analysis, and RF inspection utilities grounded in real system interfaces.",
+      "Practicing defensive web controls, strict CSP design, input sanitization, and clear remediation reporting.",
   },
 ] as const;
 
@@ -194,6 +414,7 @@ export const NAV_LINKS = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Certs", href: "#certifications" },
   { label: "Resume", href: "#resume" },
   { label: "Contact", href: "#contact" },
 ] as const;
@@ -231,6 +452,24 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   "02": {
     problem:
+      "SOC analysts and Linux admins often need fast, zero-dependency triage across raw SSH logs, HTTP access logs, and eBPF syscall logs without deploying a full SIEM stack.",
+    goal: "Build a modular Python log-triage CLI mapping auth bursts, web probes, and syscall telemetry directly to MITRE ATT&CK techniques.",
+    approach:
+      "Implemented format auto-detection, bounded deque sliding-window brute-force counters, post-failure compromise correlation, URL-decoded web payload checks, and JSON/Markdown exporters.",
+    technologies: ["Python 3", "MITRE ATT&CK", "eBPF Telemetry", "unittest"],
+    securityNotes:
+      "Avoids catastrophic regex backtracking (ReDoS), handles malformed lines gracefully, and flags non-root /etc/shadow and /tmp execution anomalies.",
+    implementation:
+      "Packaged cleanly under src/soc_log_analyzer with sample log corpora and automated unittest verification.",
+    challenges:
+      "Correlating syslog timestamps without explicit years and safely double-unquoting URL-encoded traversal/SQLi payloads.",
+    results:
+      "All 7 unit test cases pass across auth, HTTP, and eBPF formats with text, JSON, and Markdown reporting.",
+    future:
+      "Add Sigma rule loading and Windows Event Log XML/EVTX support.",
+  },
+  "03": {
+    problem:
       "Static portfolio deployments often ship permissive headers, unsafe href targets, and weak DOM overlay isolation.",
     goal: "Build a fast, accessible security portfolio applying practical browser and HTTP hardening patterns.",
     approach:
@@ -245,7 +484,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     results: "Deployed cleanly on Vercel with consistent security headers across all routes.",
     future: "Migrate CSP script policy from unsafe-inline to per-request nonces.",
   },
-  "03": {
+  "04": {
     problem:
       "Property price estimators frequently expose unvalidated CORS policies, store user GPS coordinates, or lack model comparison transparency.",
     goal: "Create a live geolocation price-estimation app for Indian real estate with a clean API boundary and multi-model evaluation.",
@@ -262,21 +501,23 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "Working end-to-end API and UI with MAE, RMSE, R2, and RMSPE evaluation reporting.",
     future: "Expand training datasets beyond Bengaluru and add neighborhood amenity features.",
   },
-  "04": {
+  "05": {
     problem:
       "Evaluating connectome reservoir networks requires verifying degree-preserving null controls, while RF prototyping needs reliable IQ power logging.",
     goal: "Build lightweight verification and RF signal-sampling scripts in Python.",
     approach:
       "Used networkx.directed_edge_swap to validate degree preservation and pyrtlsdr to sample 4096-point IQ buffers for dB power estimation.",
     technologies: ["Python", "NetworkX", "NumPy", "RTL-SDR"],
-    securityNotes: "Supports hardware-level RF spectrum observation without modifying transmitted frames.",
+    securityNotes:
+      "Supports hardware-level RF spectrum observation without modifying transmitted frames.",
     implementation:
       "Organized into standalone benchmark and sensor scripts accompanied by a literature comparison evidence table.",
     challenges: "Handling Windows DLL path loading for librtlsdr via os.add_dll_directory.",
-    results: "Verifies exact sorted in-degree invariance across rewired topologies and logs real-time dB power.",
+    results:
+      "Verifies exact sorted in-degree invariance across rewired topologies and logs real-time dB power.",
     future: "Add FFT waterfall plotting and unit tests for graph edge-swap invariants.",
   },
-  "05": {
+  "06": {
     problem:
       "Students learning Python and NumPy often find abstract matrix math disconnected from visual feedback.",
     goal: "Build an interactive 3D wireframe controller driven purely by webcam hand gestures without heavy game engines.",
@@ -299,9 +540,9 @@ export const FAQ_ITEMS = [
       "Cybersecurity, SOC Analyst, Application Security, and Linux/Security Engineering internships where Python, C, Linux hardening, and defensive tooling intersect.",
   },
   {
-    question: "What is his strongest technical project?",
+    question: "What are his strongest security projects?",
     answer:
-      "ArxOS, a custom Alpine-based Linux distribution implementing KSPP kernel configs, sysctl hardening, AppArmor profiles, an eBPF syscall monitor in C, and an automated audit script.",
+      "ArxOS (an Alpine-based custom Linux distribution with KSPP kernel hardening, AppArmor profiles, and a C eBPF syscall monitor) and soc-log-analyzer (a Python triage CLI detecting SSH brute-force, HTTP attacks, and eBPF anomalies with MITRE ATT&CK mapping).",
   },
   {
     question: "What practical security experience does he have?",

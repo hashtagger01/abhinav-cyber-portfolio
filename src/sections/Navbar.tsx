@@ -51,7 +51,7 @@ export function Navbar() {
           }}
           className="font-mono text-xs uppercase tracking-[0.28em] text-[var(--foreground)] transition hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
-          Abhinav <span className="hidden text-[var(--muted)] sm:inline">{"// Cybersecurity"}</span>
+          Abhinav Kumar <span className="hidden text-[var(--muted)] sm:inline">{"// Cybersecurity"}</span>
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">

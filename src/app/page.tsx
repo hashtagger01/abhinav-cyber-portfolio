@@ -6,6 +6,7 @@ import { SelectedProjects } from "@/sections/SelectedProjects";
 import { Projects } from "@/sections/Projects";
 import { Journey } from "@/sections/Journey";
 import { Building } from "@/sections/Building";
+import { Certifications } from "@/sections/Certifications";
 import { ResumeSection } from "@/sections/ResumeSection";
 import { Contact } from "@/sections/Contact";
 import { FaqSection } from "@/sections/FaqSection";
@@ -23,6 +24,7 @@ export default function Home() {
         <Projects />
         <Journey />
         <Building />
+        <Certifications />
         <ResumeSection />
         <FaqSection />
         <Contact />
