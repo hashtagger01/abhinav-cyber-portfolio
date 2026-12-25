@@ -31,14 +31,16 @@ export function About() {
             transition={{ duration: 0.7, delay: 0.15 }}
           >
             <p className="text-lg leading-relaxed text-[var(--muted)] md:text-xl">
-              I&apos;m <span className="text-[var(--foreground)]">Abhinav Kumar</span>, pursuing a B.Tech in
-              CSE (Cybersecurity) at Quantum University, Roorkee.
+              I&apos;m <span className="text-[var(--foreground)]">Abhinav Kumar</span>, a
+              Cybersecurity &amp; Systems Developer completing B.Tech CSE (Cybersecurity) at
+              Quantum University, Roorkee.
             </p>
             <p className="mt-6 text-base leading-relaxed text-[var(--muted)]">
-              My work centers on Linux system hardening (AppArmor, KSPP kernel configs, eBPF
-              monitoring), web application security, and applied Python tooling. Alongside my
-              degree, I completed a Security Analysis internship at Softpool Technologies and teach
-              Python and AI/ML fundamentals part-time at SCEF.
+              My engineering work spans Linux hardening (AppArmor, KSPP kernel configs, eBPF
+              syscall telemetry), ML phishing classification, and full-stack Next.js/FastAPI
+              applications built with strict AppSec defenses. Previously a Cyber Security Analyst
+              intern at Softpool Technologies, I also serve as a part-time AI &amp; Python
+              Instructor at SCEF.
             </p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {[

@@ -3,15 +3,16 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { MagneticButton } from "@/components/MagneticButton";
-import { RESUME_CONFIG } from "@/lib/content";
+import { type ResumeTrack } from "@/lib/content";
 import { downloadFile } from "@/lib/utils";
 
 interface ResumeModalProps {
   open: boolean;
+  resume: ResumeTrack;
   onClose: () => void;
 }
 
-export function ResumeModal({ open, onClose }: ResumeModalProps) {
+export function ResumeModal({ open, resume, onClose }: ResumeModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -60,7 +61,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
   }, [onClose]);
 
   const handleDownload = () => {
-    downloadFile(RESUME_CONFIG.pdfPath, RESUME_CONFIG.downloadName);
+    downloadFile(resume.pdfPath, resume.downloadName);
   };
 
   return (
@@ -76,10 +77,10 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           <div className="mb-6 flex items-center justify-between gap-4">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent)]">
-                Resume Preview
+                {resume.label} Resume Preview
               </p>
               <h1 id="resume-modal-title" className="mt-2 text-xl font-semibold md:text-2xl">
-                Abhinav Kumar — Resume
+                Abhinav Kumar — {resume.roleTitle}
               </h1>
             </div>
             <button
@@ -94,8 +95,8 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           <div className="relative aspect-[1120/1584] max-h-[70vh] w-full overflow-hidden border border-[var(--border)] bg-white p-4">
             <div className="relative h-full w-full">
               <Image
-                src={RESUME_CONFIG.previewImage}
-                alt="Preview of Abhinav Kumar's resume document"
+                src={resume.previewImage}
+                alt={`Preview of Abhinav Kumar's ${resume.label} resume document`}
                 fill
                 className="object-contain object-top"
                 sizes="(max-width: 768px) 100vw, 800px"
@@ -105,7 +106,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
           <div className="mt-6 flex flex-wrap gap-4">
             <MagneticButton onClick={handleDownload} variant="primary">
-              Download PDF
+              Download {resume.label} PDF
             </MagneticButton>
             <MagneticButton onClick={onClose} variant="secondary">
               Close Preview

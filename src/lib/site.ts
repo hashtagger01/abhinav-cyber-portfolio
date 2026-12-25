@@ -12,15 +12,15 @@ export function getSiteUrl(): string {
 /** Central site configuration */
 export const SITE = {
   name: "Abhinav Kumar",
-  title: "Abhinav Kumar | Cybersecurity & Systems Portfolio",
+  title: "Abhinav Kumar | Cybersecurity, Systems & Full-Stack Portfolio",
   description:
-    "Portfolio of Abhinav Kumar, B.Tech CSE (Cybersecurity) student at Quantum University. Projects across Linux hardening, eBPF monitoring, application security, and Python tooling.",
+    "Portfolio of Abhinav Kumar, Cybersecurity & Systems Engineer and B.Tech CSE (Cybersecurity) candidate at Quantum University. Work across Linux hardening, eBPF telemetry, ML phishing detection, and full-stack AppSec.",
   get url() {
     return getSiteUrl();
   },
   locale: "en_US",
   author: "Abhinav Kumar",
-  role: "B.Tech CSE (Cybersecurity) Student",
+  role: "Cybersecurity & Systems Engineer | B.Tech CSE (Cybersecurity)",
   university: "Quantum University, Roorkee",
   ogImage: "/opengraph-image",
   gaId: process.env.NEXT_PUBLIC_GA_ID ?? "",
