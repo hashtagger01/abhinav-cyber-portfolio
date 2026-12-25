@@ -30,6 +30,7 @@ export function Projects() {
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {PROJECT_SLOTS.filter((p) => p.enabled).map((project, index) => {
               const safeRepo = sanitizeHref(project.link);
+              const safeLive = project.liveUrl ? sanitizeHref(project.liveUrl) : "";
               return (
                 <motion.article
                   key={project.id}
@@ -75,6 +76,16 @@ export function Projects() {
                         className="inline-flex min-h-[32px] items-center font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)] hover:text-[var(--accent-green)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                       >
                         GitHub →
+                      </a>
+                    )}
+                    {safeLive && (
+                      <a
+                        href={safeLive}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[32px] items-center font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent-green)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                      >
+                        Live →
                       </a>
                     )}
                   </div>

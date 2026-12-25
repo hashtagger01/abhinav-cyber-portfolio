@@ -118,6 +118,7 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     status: "SHIPPED",
     link: "https://github.com/hashtagger01/triageboard",
     linkLabel: "GitHub Repo",
+    liveUrl: "https://triageboard-alpha.vercel.app/",
     visualImage: "/visuals/triageboard-appsec-gate.webp",
     visualAlt: "3D render of four sequential glass AppSec verification gates joined by audit rails representing TriageBoard",
     enabled: true,
