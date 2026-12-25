@@ -356,20 +356,20 @@ export type JourneyItem = {
 
 export const JOURNEY_ITEMS: JourneyItem[] = [
   {
-    period: "2025 – 2029",
-    title: "B.Tech CSE (Cybersecurity)",
-    institution: "Quantum University, Roorkee (CGPA: 7.86 / 10)",
-    institutionUrl: "https://quantumuniversity.edu.in/",
-    description:
-      "Undergraduate computer science and security coursework focused on Linux internals, defensive security, networking, and systems programming.",
-  },
-  {
     period: "Apr 2026 – Present",
     title: "AI & Python Trainer (Part-Time)",
     institution: "SCEF Education & Solutions",
     institutionUrl: "https://scef.in/",
     description:
       "Teach Python, C, NumPy, and Pandas through practical coding sessions, debugging drills, and applied classroom demos.",
+  },
+  {
+    period: "Aug 2025 – Present (Class of 2029)",
+    title: "B.Tech CSE (Cybersecurity)",
+    institution: "Quantum University, Roorkee (CGPA: 7.86 / 10)",
+    institutionUrl: "https://quantumuniversity.edu.in/",
+    description:
+      "Undergraduate computer science and security coursework focused on Linux internals, defensive security, networking, and systems programming.",
   },
   {
     period: "Jun 2025 – Jul 2025",

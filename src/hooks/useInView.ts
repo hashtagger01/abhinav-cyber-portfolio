@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 export function useInView<T extends HTMLElement>({
-  threshold = 0.2,
-  rootMargin = "0px 0px -10% 0px",
+  threshold = 0.05,
+  rootMargin = "0px 0px -40px 0px",
   root = null,
 }: IntersectionObserverInit = {}) {
   const ref = useRef<T | null>(null);
