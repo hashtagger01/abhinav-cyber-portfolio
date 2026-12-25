@@ -5,7 +5,7 @@ import { MagneticButton } from "@/components/MagneticButton";
 
 export const metadata: Metadata = {
   title: "Thank You",
-  description: "Thanks for reaching out to Abhinav.",
+  description: "Thanks for reaching out to Abhinav Kumar.",
   robots: { index: false, follow: false },
 };
 

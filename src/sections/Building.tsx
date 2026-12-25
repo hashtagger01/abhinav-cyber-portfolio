@@ -33,18 +33,10 @@ export function Building() {
               <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
                 {item.description}
               </p>
-              <div className="mt-8 flex gap-1">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <span
-                    key={i}
-                    className="h-1 flex-1 bg-[var(--border)]"
-                    style={{
-                      opacity: i <= index + 1 ? 1 : 0.35,
-                      background:
-                        i <= index + 1 ? "var(--accent)" : "var(--border)",
-                    }}
-                  />
-                ))}
+              <div className="mt-6 border-t border-[var(--border)] pt-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent-green)]">
+                  Active Engineering Track
+                </span>
               </div>
             </motion.article>
           ))}

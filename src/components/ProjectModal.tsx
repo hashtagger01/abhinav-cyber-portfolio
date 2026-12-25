@@ -79,12 +79,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent-green)]">
                 Project {project.id}
               </p>
-              <h1
+              <h2
                 id="project-modal-title"
                 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl"
               >
                 {project.title}
-              </h1>
+              </h2>
             </div>
             <button
               type="button"
@@ -145,7 +145,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </MagneticButton>
             )}
             <Link
-              href={`/projects/${project.id}`}
+              href={`/projects/${project.slug}`}
               onClick={onClose}
               className="inline-flex min-h-[42px] items-center justify-center border border-[var(--border)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[var(--foreground)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >

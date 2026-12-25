@@ -8,38 +8,54 @@ import { getSiteUrl, SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ id: string }> };
 
+function findProject(param: string) {
+  return PROJECT_SLOTS.find((p) => p.enabled && (p.slug === param || p.id === param));
+}
+
 export async function generateStaticParams() {
-  return PROJECT_SLOTS.filter((p) => p.enabled).map((p) => ({ id: p.id }));
+  return PROJECT_SLOTS.filter((p) => p.enabled).map((p) => ({ id: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const project = PROJECT_SLOTS.find((p) => p.id === id);
-  if (!project?.enabled) return { title: "Project Not Found" };
+  const project = findProject(id);
+  const caseStudy = project ? CASE_STUDIES[project.id] : undefined;
+  if (!project || !caseStudy) return { title: "Project Not Found" };
 
-  const url = `${getSiteUrl()}/projects/${project.id}`;
+  const canonicalPath = `/projects/${project.slug}`;
+  const url = `${getSiteUrl()}${canonicalPath}`;
 
   return {
-    title: project.title,
+    title: `${project.title} Case Study`,
     description: project.description,
-    alternates: { canonical: `/projects/${project.id}` },
+    keywords: [project.title, project.category, ...caseStudy.technologies, SITE.name],
+    alternates: { canonical: canonicalPath },
     openGraph: {
       title: `${project.title} | ${SITE.name}`,
       description: project.description,
       url,
+      type: "article",
     },
   };
 }
 
 export default async function CaseStudyPage({ params }: Props) {
   const { id } = await params;
-  const project = PROJECT_SLOTS.find((p) => p.id === id);
-  const caseStudy = CASE_STUDIES[id];
+  const project = findProject(id);
+  const caseStudy = project ? CASE_STUDIES[project.id] : undefined;
   const siteUrl = getSiteUrl();
 
-  if (!project?.enabled || !caseStudy) notFound();
+  if (!project || !caseStudy) notFound();
 
-  const pageUrl = `${siteUrl}/projects/${project.id}`;
+  const enabledProjects = PROJECT_SLOTS.filter((p) => p.enabled);
+  const currentIdx = enabledProjects.findIndex((p) => p.id === project.id);
+  const prevProject = currentIdx > 0 ? enabledProjects[currentIdx - 1] : null;
+  const nextProject =
+    currentIdx >= 0 && currentIdx < enabledProjects.length - 1
+      ? enabledProjects[currentIdx + 1]
+      : null;
+
+  const pageUrl = `${siteUrl}/projects/${project.slug}`;
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -51,14 +67,17 @@ export default async function CaseStudyPage({ params }: Props) {
     ],
   };
 
-  const creativeWorkSchema = {
+  const softwareSchema = {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
+    "@type": "SoftwareSourceCode",
     name: project.title,
     description: project.description,
     url: pageUrl,
-    author: { "@type": "Person", name: SITE.name },
-    keywords: caseStudy.technologies.join(", "),
+    mainEntityOfPage: pageUrl,
+    codeRepository: project.link,
+    programmingLanguage: caseStudy.technologies,
+    author: { "@id": `${siteUrl}/#person`, "@type": "Person", name: SITE.name },
+    keywords: [project.category, ...caseStudy.technologies].join(", "),
   };
 
   const sections = [
@@ -80,11 +99,11 @@ export default async function CaseStudyPage({ params }: Props) {
           items={[
             { label: "Home", href: "/" },
             { label: "Projects", href: "/#projects" },
-            { label: project.title, href: `/projects/${project.id}` },
+            { label: project.title, href: `/projects/${project.slug}` },
           ]}
         />
         <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent)]">
-          Case Study — Project {project.id}
+          Case Study — Project {project.id} · {project.category}
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">{project.title}</h1>
         <p className="mt-4 text-[var(--muted)]">{project.description}</p>
@@ -109,15 +128,50 @@ export default async function CaseStudyPage({ params }: Props) {
               {project.linkLabel}
             </MagneticButton>
           ) : null}
+          {project.liveUrl ? (
+            <MagneticButton href={project.liveUrl} external variant="secondary">
+              Live Demo
+            </MagneticButton>
+          ) : null}
         </div>
 
-        <p className="mt-8 text-xs text-[var(--muted)]">
-          Return to{" "}
-          <Link href="/#contact" className="text-[var(--accent)] hover:underline">
-            contact
-          </Link>
-          .
-        </p>
+        {(prevProject || nextProject) && (
+          <nav
+            aria-label="Case study pagination"
+            className="mt-12 grid gap-4 border-t border-[var(--border)] pt-8 sm:grid-cols-2"
+          >
+            <div>
+              {prevProject && (
+                <Link
+                  href={`/projects/${prevProject.slug}`}
+                  className="block border border-[var(--border)] p-4 transition hover:border-[var(--accent)]"
+                >
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
+                    ← Previous
+                  </span>
+                  <p className="mt-1 text-sm font-medium text-[var(--foreground)]">
+                    {prevProject.title}
+                  </p>
+                </Link>
+              )}
+            </div>
+            <div className="sm:text-right">
+              {nextProject && (
+                <Link
+                  href={`/projects/${nextProject.slug}`}
+                  className="block border border-[var(--border)] p-4 transition hover:border-[var(--accent)]"
+                >
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
+                    Next →
+                  </span>
+                  <p className="mt-1 text-sm font-medium text-[var(--foreground)]">
+                    {nextProject.title}
+                  </p>
+                </Link>
+              )}
+            </div>
+          </nav>
+        )}
 
         <script
           type="application/ld+json"
@@ -125,7 +179,7 @@ export default async function CaseStudyPage({ params }: Props) {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
         />
       </div>
     </main>

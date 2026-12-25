@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy policy for Abhinav's portfolio website.",
+  description: "Privacy policy for Abhinav Kumar's cybersecurity and software engineering portfolio.",
   alternates: { canonical: "/privacy" },
 };
 

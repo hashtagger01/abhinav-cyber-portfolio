@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Abhinav — Cybersecurity Portfolio";
+export const alt = "Abhinav Kumar — Cybersecurity & Systems Engineer Portfolio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -29,28 +29,28 @@ export default function OpenGraphImage() {
             marginBottom: 24,
           }}
         >
-          Abhinav // Cybersecurity
+          Abhinav Kumar // Cybersecurity
         </div>
         <div
           style={{
             fontSize: 64,
             fontWeight: 600,
             lineHeight: 1.05,
-            maxWidth: 900,
+            maxWidth: 920,
           }}
         >
-          Securing the Digital Future
+          Hardened Systems. Practical Security.
         </div>
         <div
           style={{
             marginTop: 32,
             fontSize: 26,
             color: "#8a8a8a",
-            maxWidth: 760,
+            maxWidth: 820,
             lineHeight: 1.4,
           }}
         >
-          B.Tech Cybersecurity · AI/ML · Linux · Systems
+          Linux Hardening · eBPF · AppSec · ML Threat Detection · Full-Stack
         </div>
       </div>
     ),

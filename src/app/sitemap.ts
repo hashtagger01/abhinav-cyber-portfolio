@@ -12,10 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const projectPages = PROJECT_SLOTS.filter((p) => p.enabled).map((p) => ({
-    url: `${base}/projects/${p.id}`,
+    url: `${base}/projects/${p.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
-    priority: 0.8,
+    priority: 0.85,
   }));
 
   return [...staticPages, ...projectPages];

@@ -41,7 +41,7 @@ export function Hero() {
 
         <BlurText
           as="h1"
-          text="SECURING THE DIGITAL FUTURE."
+          text="HARDENED SYSTEMS. PRACTICAL SECURITY."
           inView={loaded}
           className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl"
         />
@@ -52,8 +52,8 @@ export function Hero() {
           animate={{ opacity: loaded ? 1 : 0, y: loaded ? 0 : 16 }}
           transition={{ duration: 0.7, delay: 0.45 }}
         >
-          I build hardened Linux tooling, application security defenses, and Python utilities,
-          and teach programming fundamentals part-time at SCEF.
+          I build hardened Linux tooling, application security defenses, ML threat detectors,
+          and full-stack web systems, and teach Python and AI fundamentals part-time at SCEF.
         </motion.p>
 
         <motion.div

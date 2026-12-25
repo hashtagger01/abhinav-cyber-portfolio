@@ -3,8 +3,8 @@ export function getSiteUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) {
     return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
   }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
   }
   return "https://abhinav-cyber-portfolio.vercel.app";
 }
@@ -12,18 +12,53 @@ export function getSiteUrl(): string {
 /** Central site configuration */
 export const SITE = {
   name: "Abhinav Kumar",
-  title: "Abhinav Kumar | Cybersecurity, Systems & Full-Stack Portfolio",
+  alternateName: "hashtagger01",
+  title: "Abhinav Kumar | Cybersecurity & Systems Engineer Portfolio",
   description:
-    "Portfolio of Abhinav Kumar, Cybersecurity & Systems Engineer and B.Tech CSE (Cybersecurity) candidate at Quantum University. Work across Linux hardening, eBPF telemetry, ML phishing detection, and full-stack AppSec.",
+    "Portfolio of Abhinav Kumar, Cybersecurity & Systems Engineer and B.Tech CSE (Cybersecurity) candidate at Quantum University, Roorkee. Building Linux/eBPF hardening, AppSec defenses, ML threat detection, and full-stack Next.js/FastAPI systems.",
+  keywords: [
+    "Abhinav Kumar",
+    "Cybersecurity Engineer",
+    "Cybersecurity Portfolio",
+    "Application Security",
+    "AppSec",
+    "SOC Analyst",
+    "Linux Hardening",
+    "eBPF",
+    "AppArmor",
+    "ArxOS",
+    "PhishLens",
+    "SOC Log Analyzer",
+    "TriageBoard",
+    "Next.js",
+    "FastAPI",
+    "Quantum University",
+    "SCEF",
+  ],
+  knowsAbout: [
+    "Cybersecurity",
+    "Linux Kernel Hardening",
+    "eBPF Syscall Telemetry",
+    "AppArmor Mandatory Access Control",
+    "Application Security (AppSec)",
+    "SOC Log Analysis & MITRE ATT&CK",
+    "Wireshark & Splunk",
+    "Python, C, C++ & Bash",
+    "Next.js, React & TypeScript",
+    "FastAPI & Machine Learning",
+  ],
   get url() {
     return getSiteUrl();
   },
   locale: "en_US",
   author: "Abhinav Kumar",
-  role: "Cybersecurity & Systems Engineer | B.Tech CSE (Cybersecurity)",
+  role: "Cybersecurity & Systems Engineer | AppSec, Linux/eBPF & Full-Stack",
   university: "Quantum University, Roorkee",
+  employer: "SCEF Education & Solutions",
+  location: "Roorkee, Uttarakhand, India",
   ogImage: "/opengraph-image",
   gaId: process.env.NEXT_PUBLIC_GA_ID ?? "",
+  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
 } as const;
 
 export type ThemePreference = "dark" | "light" | "system";

@@ -16,7 +16,7 @@ type FilterOption = "All" | CertificateCategory;
 const FILTER_OPTIONS: FilterOption[] = [
   "All",
   "Cybersecurity",
-  "Containers & Data",
+  "Containers & DevOps",
   "Software Dev",
   "AI & Tooling",
 ];
@@ -49,7 +49,7 @@ export function Certifications() {
           id="certifications-heading"
         />
         <p className="mt-4 max-w-2xl text-[var(--muted)]">
-          All {CERTIFICATES.length} verified licenses and certifications across cybersecurity,
+          Verified {CERTIFICATES.length} industry licenses and certifications across cybersecurity,
           containers, software engineering, and developer tooling.
         </p>
 

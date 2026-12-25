@@ -79,9 +79,9 @@ export function ResumeModal({ open, resume, onClose }: ResumeModalProps) {
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent)]">
                 {resume.label} Resume Preview
               </p>
-              <h1 id="resume-modal-title" className="mt-2 text-xl font-semibold md:text-2xl">
+              <h2 id="resume-modal-title" className="mt-2 text-xl font-semibold md:text-2xl">
                 Abhinav Kumar — {resume.roleTitle}
-              </h1>
+              </h2>
             </div>
             <button
               type="button"

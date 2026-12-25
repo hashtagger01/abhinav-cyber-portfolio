@@ -31,7 +31,7 @@ export function SelectedProjects() {
             className="text-3xl font-semibold tracking-tight md:text-5xl"
           />
           <p className="mt-4 max-w-2xl text-[var(--muted)]">
-            Shipped work across Linux hardening, application security, ML systems, and RF tooling.{" "}
+            Shipped work across Linux hardening, application security, SOC telemetry, and ML systems.{" "}
             <Link href="/#projects" className="text-[var(--accent)] hover:underline">
               View all projects
             </Link>
@@ -76,7 +76,7 @@ export function SelectedProjects() {
                       Quick View
                     </button>
                     <Link
-                      href={`/projects/${project.id}`}
+                      href={`/projects/${project.slug}`}
                       className="inline-flex min-h-[32px] items-center font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--muted)] transition hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                     >
                       Case Study

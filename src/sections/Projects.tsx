@@ -62,7 +62,7 @@ export function Projects() {
                       Details
                     </button>
                     <Link
-                      href={`/projects/${project.id}`}
+                      href={`/projects/${project.slug}`}
                       className="inline-flex min-h-[32px] items-center font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                     >
                       Case Study

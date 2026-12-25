@@ -61,6 +61,18 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
+  async redirects() {
+    return [
+      { source: "/projects/01", destination: "/projects/arxos-hardened-linux", permanent: true },
+      { source: "/projects/02", destination: "/projects/phishlens-url-scanner", permanent: true },
+      { source: "/projects/03", destination: "/projects/soc-log-analyzer", permanent: true },
+      { source: "/projects/04", destination: "/projects/triageboard", permanent: true },
+      { source: "/projects/05", destination: "/projects/hardened-security-portfolio", permanent: true },
+      { source: "/projects/06", destination: "/projects/india-property-intelligence", permanent: true },
+      { source: "/projects/07", destination: "/projects/hand-gesture-3d-controller", permanent: true },
+      { source: "/projects/08", destination: "/projects/hand-gesture-3d-controller", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

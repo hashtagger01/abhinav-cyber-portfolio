@@ -1,6 +1,6 @@
 export const SOCIAL_LINKS = {
   github: "https://github.com/hashtagger01",
-  linkedin: "https://www.linkedin.com/in/abhinav-kumar-linkdin/",
+  linkedin: "https://www.linkedin.com/in/abhinav-kumar-sec/",
   whatsapp:
     "https://wa.me/919289848947?text=Hi%20Abhinav%2C%20I%20found%20your%20portfolio%20and%20wanted%20to%20connect.",
   email: "abhinavkrai0@gmail.com",
@@ -52,8 +52,9 @@ export const PROFILE_IMAGE = "/profile.jpg";
 
 export type ProjectSlot = {
   id: string;
+  slug: string;
   title: string;
-  category: "Cybersecurity" | "Systems" | "AI/ML" | "Web & AppSec" | "RF & Research";
+  category: "Cybersecurity" | "Systems" | "AI/ML" | "Web & AppSec";
   description: string;
   status: "SHIPPED" | "ACTIVE" | "COMPLETED";
   link: string;
@@ -65,10 +66,11 @@ export type ProjectSlot = {
 export const PROJECT_SLOTS: ProjectSlot[] = [
   {
     id: "01",
+    slug: "arxos-hardened-linux",
     title: "ArxOS: Hardened Alpine Linux",
     category: "Systems",
     description:
-      "Custom x86_64 Alpine Linux build enforcing KSPP kernel hardening, AppArmor MAC profiles, an eBPF syscall monitor, and a Unix-socket local LLM daemon.",
+      "Custom x86_64 Alpine Linux build enforcing KSPP kernel hardening, 4 AppArmor MAC profiles, a C eBPF syscall monitor, and a Unix-socket local LLM daemon.",
     status: "SHIPPED",
     link: "https://github.com/hashtagger01/arxos",
     linkLabel: "GitHub Repo",
@@ -76,10 +78,11 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
   },
   {
     id: "02",
+    slug: "phishlens-url-scanner",
     title: "PhishLens: ML Phishing Classifier",
     category: "AI/ML",
     description:
-      "Static SSRF-safe URL scanner pairing character TF-IDF with Shannon entropy, punycode, IP-literal, and Levenshtein brand-typosquatting features behind FastAPI.",
+      "Static SSRF-safe URL scanner pairing character TF-IDF with 17 lexical, Shannon entropy, punycode, and Levenshtein brand-distance features (ROC-AUC 1.0 on 158-URL corpus).",
     status: "SHIPPED",
     link: "https://github.com/hashtagger01/phishlens",
     linkLabel: "GitHub Repo",
@@ -87,10 +90,11 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
   },
   {
     id: "03",
+    slug: "soc-log-analyzer",
     title: "SOC Log & Threat Analyzer",
     category: "Cybersecurity",
     description:
-      "Zero-dependency Python triage CLI detecting SSH brute-force/compromise chains, HTTP SQLi/XSS/traversal probes, and ArxOS eBPF anomalies with MITRE ATT&CK tags.",
+      "Zero-dependency Python triage CLI running 13 MITRE ATT&CK rules across SSH auth bursts, HTTP SQLi/XSS probes, and ArxOS eBPF syscall telemetry (7/7 tests passing).",
     status: "SHIPPED",
     link: "https://github.com/hashtagger01/soc-log-analyzer",
     linkLabel: "GitHub Repo",
@@ -98,10 +102,11 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
   },
   {
     id: "04",
+    slug: "triageboard",
     title: "TriageBoard: AppSec Workspace",
     category: "Web & AppSec",
     description:
-      "Full-stack Next.js 16 and TypeScript remediation tracker ingesting soc-log-analyzer JSON reports with strict CSP headers, audit trails, and safe CSV export.",
+      "Full-stack Next.js 16 and TypeScript remediation tracker ingesting soc-log-analyzer JSON reports with strict CSP headers, audit trails, and formula-safe CSV export.",
     status: "SHIPPED",
     link: "https://github.com/hashtagger01/triageboard",
     linkLabel: "GitHub Repo",
@@ -109,10 +114,11 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
   },
   {
     id: "05",
+    slug: "hardened-security-portfolio",
     title: "Hardened Security Portfolio",
     category: "Web & AppSec",
     description:
-      "Next.js and TypeScript web application configured with strict Content Security Policy, HSTS preload, Permissions-Policy, and URL protocol sanitization.",
+      "Next.js 16 and TypeScript web application configured with strict Content Security Policy, HSTS preload, Permissions-Policy, and ProfilePage JSON-LD schema.",
     status: "SHIPPED",
     link: "https://github.com/hashtagger01/abhinav-cyber-portfolio",
     linkLabel: "GitHub Repo",
@@ -121,10 +127,11 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
   },
   {
     id: "06",
+    slug: "india-property-intelligence",
     title: "India Property Intelligence",
     category: "AI/ML",
     description:
-      "Full-stack FastAPI, Leaflet.js, and XGBoost property price estimator featuring browser geolocation, rate-limited Nominatim reverse geocoding, and security middleware.",
+      "FastAPI, Leaflet.js, and Random Forest/XGBoost valuation app trained on 10,376 Bengaluru housing records (R² 0.6946) with rate-limited Nominatim geocoding.",
     status: "COMPLETED",
     link: "https://github.com/hashtagger01/india-property-intelligence",
     linkLabel: "GitHub Repo",
@@ -132,17 +139,7 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
   },
   {
     id: "07",
-    title: "RF Signal & Connectome Benchmark",
-    category: "RF & Research",
-    description:
-      "Python utilities pairing an RTL-SDR RF spectrum power logger with a NetworkX degree-preserving directed edge-swap null-topology verifier.",
-    status: "COMPLETED",
-    link: "https://github.com/hashtagger01/connectome_benchmark_project",
-    linkLabel: "GitHub Repo",
-    enabled: true,
-  },
-  {
-    id: "08",
+    slug: "hand-gesture-3d-controller",
     title: "3D Hand-Gesture Controller",
     category: "AI/ML",
     description:
@@ -203,7 +200,7 @@ export const SKILL_CATEGORIES = [
 
 export type CertificateCategory =
   | "Cybersecurity"
-  | "Containers & Data"
+  | "Containers & DevOps"
   | "Software Dev"
   | "AI & Tooling";
 
@@ -263,7 +260,7 @@ export const CERTIFICATES: CertificateItem[] = [
     title: "Learning Docker",
     issuer: "LinkedIn Learning",
     issued: "Dec 2026",
-    category: "Containers & Data",
+    category: "Containers & DevOps",
     credentialId: "c24538bfc52787c1337f1aabce0b80db99de6157c02d9cfe8a301a316b369848",
     verifyUrl:
       "https://www.linkedin.com/learning/certificates/c24538bfc52787c1337f1aabce0b80db99de6157c02d9cfe8a301a316b369848/",
@@ -273,7 +270,7 @@ export const CERTIFICATES: CertificateItem[] = [
     title: "Learning Docker Compose",
     issuer: "LinkedIn Learning",
     issued: "Dec 2026",
-    category: "Containers & Data",
+    category: "Containers & DevOps",
     credentialId: "a6ee791a0ca4924c6208aae3361c12acc3dfc7c881e06aa3129c0072cdd1b815",
     verifyUrl:
       "https://www.linkedin.com/learning/certificates/a6ee791a0ca4924c6208aae3361c12acc3dfc7c881e06aa3129c0072cdd1b815/",
@@ -283,23 +280,13 @@ export const CERTIFICATES: CertificateItem[] = [
     title: "Docker: Your First Project",
     issuer: "LinkedIn Learning",
     issued: "Dec 2026",
-    category: "Containers & Data",
+    category: "Containers & DevOps",
     credentialId: "312e9d2985bf9899ab20bcdc30cec6d7a2afd55f6250ed9a6ce10fc7751f529f",
     verifyUrl:
       "https://www.linkedin.com/learning/certificates/312e9d2985bf9899ab20bcdc30cec6d7a2afd55f6250ed9a6ce10fc7751f529f/",
   },
   {
     id: "cert-08",
-    title: "Intro to Snowflake for Devs, Data Scientists, Data Engineers",
-    issuer: "LinkedIn Learning",
-    issued: "Dec 2026",
-    category: "Containers & Data",
-    credentialId: "0c6eb34b36a8aff84b9fa90cbd1389e495a469d1f559c66a11fb5968d2c8018e",
-    verifyUrl:
-      "https://www.linkedin.com/learning/certificates/0c6eb34b36a8aff84b9fa90cbd1389e495a469d1f559c66a11fb5968d2c8018e/",
-  },
-  {
-    id: "cert-09",
     title: "Career Essentials in Software Development by Microsoft and LinkedIn",
     issuer: "Microsoft & LinkedIn",
     issued: "Dec 2026",
@@ -309,27 +296,7 @@ export const CERTIFICATES: CertificateItem[] = [
       "https://www.linkedin.com/learning/certificates/fc78499f03ef97f5fad1d3ec5a94b52350409d9967fb8c55d4fa639c9d42896d/",
   },
   {
-    id: "cert-10",
-    title: "Programming Foundations: Fundamentals",
-    issuer: "LinkedIn Learning",
-    issued: "Dec 2026",
-    category: "Software Dev",
-    credentialId: "ef9156c2a0c4b69981c85f2f06a874de5d6b90a2dd18ad25a12fb042b21d278",
-    verifyUrl:
-      "https://www.linkedin.com/learning/certificates/ef9156c2a0c4b69981c85f2f06a874de5d6b90a2dd18ad25a12fb042b21d278/",
-  },
-  {
-    id: "cert-11",
-    title: "Programming Foundations: Beyond the Fundamentals",
-    issuer: "LinkedIn Learning",
-    issued: "Dec 2026",
-    category: "Software Dev",
-    credentialId: "3f716c173237a1a51c6f092e48ee1ffd6d7a085fafc04a54a35bc9d1f39d3669",
-    verifyUrl:
-      "https://www.linkedin.com/learning/certificates/3f716c173237a1a51c6f092e48ee1ffd6d7a085fafc04a54a35bc9d1f39d3669/",
-  },
-  {
-    id: "cert-12",
+    id: "cert-09",
     title: "Programming Foundations: Object-Oriented Design",
     issuer: "LinkedIn Learning",
     issued: "Dec 2026",
@@ -339,27 +306,27 @@ export const CERTIFICATES: CertificateItem[] = [
       "https://www.linkedin.com/learning/certificates/7dfb5211d9ef818e22614449564707e3f847ffb1cfbab1acf1427bb4a047948e/",
   },
   {
-    id: "cert-13",
-    title: "Introduction to Career Skills in Software Development",
+    id: "cert-10",
+    title: "Programming Foundations: Beyond the Fundamentals",
     issuer: "LinkedIn Learning",
     issued: "Dec 2026",
     category: "Software Dev",
-    credentialId: "5441cdc9f3bee4163ca82c4ad50c4bda740ec5f147f05a7318ec68c07b477fe2",
+    credentialId: "3f716c173237a1a51c6f092e48ee1ffd6d7a085fafc04a54a35bc9d1f39d3669",
     verifyUrl:
-      "https://www.linkedin.com/learning/certificates/5441cdc9f3bee4163ca82c4ad50c4bda740ec5f147f05a7318ec68c07b477fe2/",
+      "https://www.linkedin.com/learning/certificates/3f716c173237a1a51c6f092e48ee1ffd6d7a085fafc04a54a35bc9d1f39d3669/",
   },
   {
-    id: "cert-14",
-    title: "Introduction to Gen AI with Snowflake",
+    id: "cert-11",
+    title: "Programming Foundations: Fundamentals",
     issuer: "LinkedIn Learning",
     issued: "Dec 2026",
-    category: "AI & Tooling",
-    credentialId: "d271d2cb10b4c9c863972d5f7f1fdfc002ae2f0c213d86b2303adecedcff7a8c",
+    category: "Software Dev",
+    credentialId: "ef9156c2a0c4b69981c85f2f06a874de5d6b90a2dd18ad25a12fb042b21d278",
     verifyUrl:
-      "https://www.linkedin.com/learning/certificates/d271d2cb10b4c9c863972d5f7f1fdfc002ae2f0c213d86b2303adecedcff7a8c/",
+      "https://www.linkedin.com/learning/certificates/ef9156c2a0c4b69981c85f2f06a874de5d6b90a2dd18ad25a12fb042b21d278/",
   },
   {
-    id: "cert-15",
+    id: "cert-12",
     title: "Career Essentials in GitHub Copilot Professional Certificate",
     issuer: "GitHub",
     issued: "Dec 2026",
@@ -367,46 +334,6 @@ export const CERTIFICATES: CertificateItem[] = [
     credentialId: "afa25b4bc60deec59e2ee48ae46d74752febb8011d7aa93be6d9ca82b990309b",
     verifyUrl:
       "https://www.linkedin.com/learning/certificates/afa25b4bc60deec59e2ee48ae46d74752febb8011d7aa93be6d9ca82b990309b/",
-  },
-  {
-    id: "cert-16",
-    title: "Responsible GitHub Copilot: Creating Reliable Code Ethically",
-    issuer: "LinkedIn Learning",
-    issued: "Dec 2026",
-    category: "AI & Tooling",
-    credentialId: "a8dad891474692272ba4fc9f9f7ceadb6d35829c2ea6c2f6bb087508434a63e3",
-    verifyUrl:
-      "https://www.linkedin.com/learning/certificates/a8dad891474692272ba4fc9f9f7ceadb6d35829c2ea6c2f6bb087508434a63e3/",
-  },
-  {
-    id: "cert-17",
-    title: "Supercharge the Development Process with GitHub Extensions for Copilot Chat",
-    issuer: "LinkedIn Learning",
-    issued: "Dec 2026",
-    category: "AI & Tooling",
-    credentialId: "48753a998bfa064d34326f2da637687d43e3246daad44aa6dd83e248cd5c1ebb",
-    verifyUrl:
-      "https://www.linkedin.com/learning/certificates/48753a998bfa064d34326f2da637687d43e3246daad44aa6dd83e248cd5c1ebb/",
-  },
-  {
-    id: "cert-18",
-    title: "Refactoring with GitHub Copilot",
-    issuer: "LinkedIn Learning",
-    issued: "Dec 2026",
-    category: "AI & Tooling",
-    credentialId: "653444030d544c3c1e1d1b400f57bc2c70045aa7863e44bba4b8accc05736f93",
-    verifyUrl:
-      "https://www.linkedin.com/learning/certificates/653444030d544c3c1e1d1b400f57bc2c70045aa7863e44bba4b8accc05736f93/",
-  },
-  {
-    id: "cert-19",
-    title: "AI Pair Programming with GitHub Copilot",
-    issuer: "LinkedIn Learning",
-    issued: "Dec 2026",
-    category: "AI & Tooling",
-    credentialId: "197133bdd19a095987c10012dd16b9d05c86d51dbc349fee2e1d57dd68d53db8",
-    verifyUrl:
-      "https://www.linkedin.com/learning/certificates/197133bdd19a095987c10012dd16b9d05c86d51dbc349fee2e1d57dd68d53db8/",
   },
 ];
 
@@ -436,11 +363,11 @@ export const JOURNEY_ITEMS: JourneyItem[] = [
       "B.Tech CSE (Cybersecurity) coursework focused on Linux internals, defensive security, networking, and systems programming.",
   },
   {
-    period: "Jun 2025 – Jul 2025",
+    period: "07 Jun 2025 – 07 Jul 2025",
     title: "Cyber Security Analyst Intern",
     institution: "Softpool Technologies",
     description:
-      "Completed a 1-month Security Analysis internship covering local network reconnaissance, port scanning, authorized web vulnerability testing (SQLi, XSS, misconfigurations), firewall checks, and SSL/TLS review.",
+      "Completed a 1-month Security Operations internship covering Wireshark packet inspection, Splunk log monitoring and incident reporting, local network reconnaissance, authorized web vulnerability testing (SQLi, XSS), firewall checks, and SSL/TLS review.",
   },
   {
     period: "2024 – 2025",
@@ -528,7 +455,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     challenges:
       "Distinguishing legitimate brand domains (e.g. paypal.com) from subdomain impersonation (paypal.com.user-verify.top) and single-edit lookalikes (paypa1.com).",
     results:
-      "Trained and verified across pytest unit and API integration tests with human-readable indicator explanations.",
+      "Trained and verified across pytest unit and API integration tests (ROC-AUC 1.0 on the 158-URL baseline split) with human-readable indicator explanations.",
     future: "Benchmark against larger live PhishTank and Tranco benign URL feeds.",
   },
   "03": {
@@ -590,29 +517,14 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     securityNotes:
       "Enforces strict CORS methods/headers, X-Frame-Options: DENY, Permissions-Policy geolocation=(self), and avoids persisting user coordinates.",
     implementation:
-      "Trains and compares Linear Regression, Random Forest, and XGBoost on the Bengaluru House Price dataset and serves predictions via REST endpoints.",
+      "Trains and compares Linear Regression, Random Forest, and XGBoost across 10,376 cleaned housing records and serves predictions via REST endpoints.",
     challenges:
       "Respecting Nominatim's 1 req/sec rate limit without degrading interactive map responsiveness.",
-    results: "Working end-to-end API and UI with MAE, RMSE, R2, and RMSPE evaluation reporting.",
+    results:
+      "Selected Random Forest (R² 0.6946, MAE ₹32.35L, RMSE ₹66.51L) ahead of XGBoost (R² 0.6846) and Linear Regression (R² 0.6478); verified with 5 FastAPI tests.",
     future: "Expand training datasets beyond Bengaluru and add neighborhood amenity features.",
   },
   "07": {
-    problem:
-      "Evaluating connectome reservoir networks requires verifying degree-preserving null controls, while RF prototyping needs reliable IQ power logging.",
-    goal: "Build lightweight verification and RF signal-sampling scripts in Python.",
-    approach:
-      "Used networkx.directed_edge_swap to validate degree preservation and pyrtlsdr to sample 4096-point IQ buffers for dB power estimation.",
-    technologies: ["Python", "NetworkX", "NumPy", "RTL-SDR"],
-    securityNotes:
-      "Supports hardware-level RF spectrum observation without modifying transmitted frames.",
-    implementation:
-      "Organized into standalone benchmark and sensor scripts accompanied by a literature comparison evidence table.",
-    challenges: "Handling Windows DLL path loading for librtlsdr via os.add_dll_directory.",
-    results:
-      "Verifies exact sorted in-degree invariance across rewired topologies and logs real-time dB power.",
-    future: "Add FFT waterfall plotting and unit tests for graph edge-swap invariants.",
-  },
-  "08": {
     problem:
       "First-time Python and NumPy learners often find abstract matrix math disconnected from visual feedback.",
     goal: "Build an interactive 3D wireframe controller driven purely by webcam hand gestures without heavy game engines.",
@@ -642,7 +554,7 @@ export const FAQ_ITEMS = [
   {
     question: "What practical industry and instructional experience does he hold?",
     answer:
-      "Completed a Cyber Security Analyst internship at Softpool Technologies covering network reconnaissance, web vulnerability testing (SQLi, XSS), and firewall/SSL review, and works part-time as an AI & Python Instructor at SCEF.",
+      "Completed a Cyber Security Analyst internship at Softpool Technologies covering Wireshark and Splunk log monitoring, incident reporting, network reconnaissance, web vulnerability testing (SQLi, XSS), and firewall/SSL review, alongside teaching AI and Python part-time at SCEF.",
   },
   {
     question: "What core technologies does he build with?",

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { BlurTextSection } from "@/components/BlurText";
 import { MagneticButton } from "@/components/MagneticButton";
 import { SOCIAL_LINKS } from "@/lib/content";
@@ -67,9 +66,12 @@ export function Contact() {
             +91 92898 48947
           </a>
           {" · "}
-          <Link href="/thank-you" className="text-[var(--accent)] hover:underline">
-            After contacting
-          </Link>
+          <a
+            href={`mailto:${SOCIAL_LINKS.email}`}
+            className="text-[var(--accent)] hover:underline"
+          >
+            {SOCIAL_LINKS.email}
+          </a>
         </p>
       </div>
     </section>

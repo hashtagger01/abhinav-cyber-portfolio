@@ -4,7 +4,8 @@ import { FAQ_ITEMS } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Frequently asked questions about Abhinav's cybersecurity and AI/ML portfolio.",
+  description:
+    "Frequently asked questions about Abhinav Kumar's cybersecurity, Linux/eBPF hardening, AI/ML, and full-stack portfolio.",
   alternates: { canonical: "/faq" },
 };
 
