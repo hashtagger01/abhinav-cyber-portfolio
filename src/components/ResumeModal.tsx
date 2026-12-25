@@ -92,14 +92,14 @@ export function ResumeModal({ open, resume, onClose }: ResumeModalProps) {
             </button>
           </div>
 
-          <div className="relative aspect-[1120/1584] max-h-[70vh] w-full overflow-hidden border border-[var(--border)] bg-white p-4">
+          <div className="mx-auto aspect-[1120/1584] h-[64vh] max-h-[680px] max-w-full overflow-hidden border border-[var(--border)] bg-white p-2">
             <div className="relative h-full w-full">
               <Image
                 src={resume.previewImage}
                 alt={`Preview of Abhinav Kumar's ${resume.label} resume document`}
                 fill
                 className="object-contain object-top"
-                sizes="(max-width: 768px) 100vw, 800px"
+                sizes="(max-width: 768px) 90vw, 520px"
               />
             </div>
           </div>

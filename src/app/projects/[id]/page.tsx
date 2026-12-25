@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -107,6 +108,21 @@ export default async function CaseStudyPage({ params }: Props) {
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">{project.title}</h1>
         <p className="mt-4 text-[var(--muted)]">{project.description}</p>
+
+        {project.visualImage && (
+          <figure className="mt-8 overflow-hidden border border-[var(--border)] bg-[#050505]">
+            <div className="relative aspect-[16/10] w-full">
+              <Image
+                src={project.visualImage}
+                alt={project.visualAlt ?? project.title}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
+            </div>
+          </figure>
+        )}
 
         <dl className="mt-10 space-y-6">
           {sections.map(([label, value]) => (

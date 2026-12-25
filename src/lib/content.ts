@@ -60,6 +60,8 @@ export type ProjectSlot = {
   link: string;
   linkLabel: string;
   liveUrl?: string;
+  visualImage?: string;
+  visualAlt?: string;
   enabled: boolean;
 };
 
@@ -74,6 +76,8 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     status: "SHIPPED",
     link: "https://github.com/hashtagger01/arxos",
     linkLabel: "GitHub Repo",
+    visualImage: "/visuals/arxos-kernel-stack.webp",
+    visualAlt: "3D architectural render representing ArxOS layered KSPP kernel, AppArmor containment rings, and eBPF telemetry core",
     enabled: true,
   },
   {
@@ -86,6 +90,8 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     status: "SHIPPED",
     link: "https://github.com/hashtagger01/phishlens",
     linkLabel: "GitHub Repo",
+    visualImage: "/visuals/phishlens-signal-prism.webp",
+    visualAlt: "3D render of skewed anomaly beams passing through a glass classification prism into verified signals for PhishLens",
     enabled: true,
   },
   {
@@ -98,6 +104,8 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     status: "SHIPPED",
     link: "https://github.com/hashtagger01/soc-log-analyzer",
     linkLabel: "GitHub Repo",
+    visualImage: "/visuals/soc-triage-matrix.webp",
+    visualAlt: "3D architectural telemetry matrix representing 13 MITRE ATT&CK log detection rules in SOC Log & Threat Analyzer",
     enabled: true,
   },
   {
@@ -110,6 +118,8 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     status: "SHIPPED",
     link: "https://github.com/hashtagger01/triageboard",
     linkLabel: "GitHub Repo",
+    visualImage: "/visuals/triageboard-appsec-gate.webp",
+    visualAlt: "3D render of four sequential glass AppSec verification gates joined by audit rails representing TriageBoard",
     enabled: true,
   },
   {

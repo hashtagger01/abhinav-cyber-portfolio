@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { motion } from "motion/react";
@@ -53,6 +54,17 @@ export function SelectedProjects() {
                   transition={{ duration: 0.6, delay: index * 0.08 }}
                 >
                   <div>
+                    {project.visualImage && (
+                      <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden border border-[var(--border)] bg-[#050505]">
+                        <Image
+                          src={project.visualImage}
+                          alt={project.visualAlt ?? project.title}
+                          fill
+                          className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                          sizes="(max-width: 768px) 100vw, 45vw"
+                        />
+                      </div>
+                    )}
                     <div className="flex items-start justify-between gap-4">
                       <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent)]">
                         Project {project.id} · {project.category}

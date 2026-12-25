@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { MagneticButton } from "@/components/MagneticButton";
 import { CASE_STUDIES, type ProjectSlot } from "@/lib/content";
@@ -102,6 +103,18 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           )}
 
           <p className="text-base leading-relaxed text-[var(--muted)]">{project.description}</p>
+
+          {project.visualImage && (
+            <div className="relative mt-5 aspect-[16/10] w-full overflow-hidden border border-[var(--border)] bg-[#050505]">
+              <Image
+                src={project.visualImage}
+                alt={project.visualAlt ?? project.title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 620px"
+              />
+            </div>
+          )}
 
           {caseStudy && (
             <div className="mt-6 space-y-4 border-t border-[var(--border)] pt-5 text-sm">
