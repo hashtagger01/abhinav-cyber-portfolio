@@ -13,7 +13,6 @@ export function ResumeSection() {
   const [open, setOpen] = useState(false);
 
   const handleOpen = () => {
-    downloadFile(RESUME_CONFIG.pdfPath, RESUME_CONFIG.downloadName);
     setOpen(true);
   };
 
@@ -46,7 +45,7 @@ export function ResumeSection() {
               }
               variant="secondary"
             >
-              Download Only
+              Download PDF
             </MagneticButton>
           </div>
         </div>
