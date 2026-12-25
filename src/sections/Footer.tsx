@@ -24,7 +24,7 @@ export function Footer() {
             <div className="relative h-full w-full overflow-hidden rounded-full">
               <Image
                 src={PROFILE_IMAGE}
-                alt="Portrait of Abhinav, cybersecurity student"
+                alt="Portrait of Abhinav Kumar"
                 fill
                 className="object-cover object-top"
                 sizes="144px"
@@ -34,15 +34,16 @@ export function Footer() {
 
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.28em]">
-              Abhinav // Cybersecurity
+              Abhinav Kumar // Cybersecurity
             </p>
             <p className="mt-3 text-sm text-[var(--muted)]">
-              Building • Learning • Securing
+              Linux Hardening · eBPF · Application Security · Python
             </p>
 
             <div className="mt-6 flex flex-wrap gap-5 text-xs uppercase tracking-[0.16em]">
               <Link href="/#about" className="text-[var(--muted)] transition hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">About</Link>
               <Link href="/#projects" className="text-[var(--muted)] transition hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">Projects</Link>
+              <Link href="/#resume" className="text-[var(--muted)] transition hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">Resume</Link>
               <a href="/faq" className="text-[var(--muted)] transition hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">FAQ</a>
               <a href="/privacy" className="text-[var(--muted)] transition hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">Privacy</a>
               <a
@@ -62,22 +63,6 @@ export function Footer() {
                 LinkedIn
               </a>
               <a
-                href={SOCIAL_LINKS.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--muted)] transition hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              >
-                Instagram
-              </a>
-              <a
-                href={SOCIAL_LINKS.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--muted)] transition hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              >
-                WhatsApp
-              </a>
-              <a
                 href={`mailto:${SOCIAL_LINKS.email}`}
                 onClick={handleEmail}
                 className="text-[var(--muted)] transition hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
@@ -89,9 +74,9 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-[var(--border)] pt-8 text-xs text-[var(--muted)] md:flex-row md:items-center md:justify-between">
-          <p>© 2026 Abhinav. All rights reserved.</p>
+          <p>© 2026 Abhinav Kumar. All rights reserved.</p>
           <p className="font-mono uppercase tracking-[0.14em]">
-            Created by abhinav with love
+            Roorkee, Uttarakhand, India
           </p>
         </div>
       </div>

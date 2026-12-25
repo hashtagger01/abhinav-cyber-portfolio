@@ -14,7 +14,7 @@ export function StructuredData() {
       "@type": "CollegeOrUniversity",
       name: SITE.university,
     },
-    sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.instagram],
+    sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
     email: SOCIAL_LINKS.email,
   };
 

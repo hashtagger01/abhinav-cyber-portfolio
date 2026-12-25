@@ -63,12 +63,14 @@ export default async function CaseStudyPage({ params }: Props) {
 
   const sections = [
     ["Problem", caseStudy.problem],
+    ["Goal", caseStudy.goal],
     ["Approach", caseStudy.approach],
     ["Technologies", caseStudy.technologies.join(", ")],
+    ["Security Design", caseStudy.securityNotes],
     ["Implementation", caseStudy.implementation],
     ["Challenges", caseStudy.challenges],
-    ["Status / result", caseStudy.results],
-    ["Lessons & next steps", caseStudy.future],
+    ["Status / Result", caseStudy.results],
+    ["Next Steps", caseStudy.future],
   ] as const;
 
   return (

@@ -31,25 +31,22 @@ export function Contact() {
     >
       <div className="section-container">
         <BlurTextSection
-          text="LET'S BUILD SOMETHING SECURE."
+          text="GET IN TOUCH."
           as="h2"
           className="max-w-4xl text-3xl font-semibold tracking-tight md:text-5xl"
           id="contact-heading"
         />
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted)] md:text-lg">
-          Interested in cybersecurity, AI, systems, or technical projects? Reach out via the
-          links below. I typically respond as soon as possible.
+          Open to Cybersecurity, SOC, and Security Engineering internships. Reach out directly via
+          email, LinkedIn, or GitHub.
         </p>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <MagneticButton href={SOCIAL_LINKS.github} external variant="secondary">
             GitHub
           </MagneticButton>
           <MagneticButton href={SOCIAL_LINKS.linkedin} external variant="secondary">
             LinkedIn
-          </MagneticButton>
-          <MagneticButton href={SOCIAL_LINKS.instagram} external variant="secondary">
-            Instagram
           </MagneticButton>
           <MagneticButton href={SOCIAL_LINKS.whatsapp} external variant="secondary">
             WhatsApp
@@ -60,7 +57,7 @@ export function Contact() {
         </div>
 
         <p className="mt-6 text-xs text-[var(--muted)]">
-          WhatsApp:{" "}
+          Direct:{" "}
           <a
             href={SOCIAL_LINKS.whatsapp}
             target="_blank"

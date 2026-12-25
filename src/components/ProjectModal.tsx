@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { MagneticButton } from "@/components/MagneticButton";
-import type { ProjectSlot } from "@/lib/content";
+import { CASE_STUDIES, type ProjectSlot } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { sanitizeHref } from "@/lib/security";
 
 interface ProjectModalProps {
@@ -14,111 +13,147 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
-  const containerRef = useFocusTrap(Boolean(project));
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const safeLink = project?.link ? sanitizeHref(project.link) : "";
+  const safeLiveUrl = project?.liveUrl ? sanitizeHref(project.liveUrl) : "";
+  const caseStudy = project ? CASE_STUDIES[project.id] : undefined;
 
   useEffect(() => {
-    if (!project) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (project) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [project]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    // Fallback light-dismiss where <dialog closedby="any"> is unsupported
+    let pressedOutside = false;
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return (
+        e.clientX < r.left ||
+        e.clientX > r.right ||
+        e.clientY < r.top ||
+        e.clientY > r.bottom
+      );
     };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
+
+    const onPointerDown = (e: PointerEvent) => {
+      pressedOutside = isOutside(e);
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      if (pressedOutside && isOutside(e)) dialog.close();
+    };
+    const onCloseEvent = () => onClose();
+
+    dialog.addEventListener("pointerdown", onPointerDown);
+    dialog.addEventListener("pointerup", onPointerUp);
+    dialog.addEventListener("close", onCloseEvent);
+
     return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKey);
+      dialog.removeEventListener("pointerdown", onPointerDown);
+      dialog.removeEventListener("pointerup", onPointerUp);
+      dialog.removeEventListener("close", onCloseEvent);
     };
-  }, [project, onClose]);
+  }, [onClose]);
 
   return (
-    <AnimatePresence>
+    <dialog
+      ref={dialogRef}
+      {...({ closedby: "any" } as Record<string, string>)}
+      aria-labelledby="project-modal-title"
+      data-no-click-effect
+      className="m-auto w-[min(calc(100%-2rem),42rem)] border border-[var(--border)] bg-[var(--surface)] p-6 text-[var(--foreground)] md:p-10"
+    >
       {project && (
-        <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-modal-title"
-          data-no-click-effect
-        >
-          <button
-            type="button"
-            className="absolute inset-0 bg-black/80 backdrop-blur-sm"
-            onClick={onClose}
-            aria-label="Close project details"
-            tabIndex={-1}
-          />
-          <motion.div
-            ref={containerRef}
-            className="relative z-10 w-full max-w-2xl border border-[var(--border)] bg-[var(--surface)] p-8 md:p-10"
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="mb-6 flex items-start justify-between gap-4">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent-green)]">
-                  Project {project.id}
-                </p>
-                <h3
-                  id="project-modal-title"
-                  className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl"
-                >
-                  {project.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="border border-[var(--border)] px-3 py-1.5 text-xs uppercase tracking-widest text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                aria-label="Close"
-              >
-                Close
-              </button>
-            </div>
-
-            {project.category && (
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
-                {project.category}
+        <div>
+          <div className="mb-6 flex items-start justify-between gap-4">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent-green)]">
+                Project {project.id}
               </p>
-            )}
-
-            <p className="text-base leading-relaxed text-[var(--muted)]">{project.description}</p>
-
-            <div className="mt-6 flex items-center gap-3">
-              <span
-                className={cn(
-                  "inline-flex border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em]",
-                  project.status === "COMPLETED"
-                    ? "border-[var(--accent-green)]/40 text-[var(--accent-green)]"
-                    : "border-[var(--border)] text-[var(--muted)]",
-                )}
+              <h1
+                id="project-modal-title"
+                className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl"
               >
-                {project.status.replace("_", " ")}
-              </span>
+                {project.title}
+              </h1>
             </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-[36px] border border-[var(--border)] px-3 py-1.5 text-xs uppercase tracking-widest text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            >
+              Close
+            </button>
+          </div>
 
-            <div className="mt-10 flex flex-wrap gap-4 border-t border-[var(--border)] pt-8">
-              {safeLink ? (
-                <MagneticButton href={safeLink} external variant="primary">
-                  {project.linkLabel}
-                </MagneticButton>
-              ) : (
-                <MagneticButton variant="secondary" disabled>
-                  Link not available yet
-                </MagneticButton>
-              )}
-              <MagneticButton variant="ghost" onClick={onClose}>
-                Dismiss
-              </MagneticButton>
+          {project.category && (
+            <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
+              {project.category}
+            </p>
+          )}
+
+          <p className="text-base leading-relaxed text-[var(--muted)]">{project.description}</p>
+
+          {caseStudy && (
+            <div className="mt-6 space-y-4 border-t border-[var(--border)] pt-5 text-sm">
+              <p className="leading-relaxed text-[var(--muted)]">
+                <strong className="text-[var(--foreground)]">Security &amp; Architecture: </strong>
+                {caseStudy.securityNotes}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {caseStudy.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="border border-[var(--border)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
-          </motion.div>
-        </motion.div>
+          )}
+
+          <div className="mt-5 flex items-center gap-3">
+            <span
+              className={cn(
+                "inline-flex border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em]",
+                "border-[var(--accent-green)]/40 text-[var(--accent-green)]",
+              )}
+            >
+              {project.status}
+            </span>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3 border-t border-[var(--border)] pt-6">
+            {safeLink && (
+              <MagneticButton href={safeLink} external variant="primary">
+                {project.linkLabel}
+              </MagneticButton>
+            )}
+            {safeLiveUrl && (
+              <MagneticButton href={safeLiveUrl} external variant="secondary">
+                Live Site
+              </MagneticButton>
+            )}
+            <Link
+              href={`/projects/${project.id}`}
+              onClick={onClose}
+              className="inline-flex min-h-[42px] items-center justify-center border border-[var(--border)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[var(--foreground)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            >
+              Full Case Study
+            </Link>
+          </div>
+        </div>
       )}
-    </AnimatePresence>
+    </dialog>
   );
 }

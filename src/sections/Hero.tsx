@@ -36,7 +36,7 @@ export function Hero() {
           animate={{ opacity: loaded ? 1 : 0, y: loaded ? 0 : 12 }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          Cybersecurity Student // AI/ML
+          Cybersecurity &amp; Systems // Python · C · Linux
         </motion.p>
 
         <BlurText
@@ -52,8 +52,8 @@ export function Hero() {
           animate={{ opacity: loaded ? 1 : 0, y: loaded ? 0 : 16 }}
           transition={{ duration: 0.7, delay: 0.45 }}
         >
-          I work on security, systems, and AI/ML projects — mostly through hands-on learning
-          and building.
+          I build hardened Linux tooling, application security defenses, and Python utilities,
+          and teach programming fundamentals part-time at SCEF.
         </motion.p>
 
         <motion.div
@@ -76,7 +76,7 @@ export function Hero() {
           animate={{ opacity: loaded ? 1 : 0 }}
           transition={{ duration: 0.8, delay: 0.9 }}
         >
-          Open to internships and technical collaborations
+          Open to Cybersecurity, SOC, and Security Engineering internships
         </motion.p>
       </div>
     </section>

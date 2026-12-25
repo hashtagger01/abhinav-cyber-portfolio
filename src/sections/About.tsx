@@ -31,24 +31,25 @@ export function About() {
             transition={{ duration: 0.7, delay: 0.15 }}
           >
             <p className="text-lg leading-relaxed text-[var(--muted)] md:text-xl">
-              I&apos;m <span className="text-[var(--foreground)]">Abhinav</span>, studying B.Tech
-              Cybersecurity at Quantum University.
+              I&apos;m <span className="text-[var(--foreground)]">Abhinav Kumar</span>, pursuing a B.Tech in
+              CSE (Cybersecurity) at Quantum University, Roorkee.
             </p>
             <p className="mt-6 text-base leading-relaxed text-[var(--muted)]">
-              I spend most of my time on security fundamentals, Linux, programming, and AI/ML
-              coursework. I learn by building small projects, breaking things in controlled
-              environments, and documenting what I figure out along the way.
+              My work centers on Linux system hardening (AppArmor, KSPP kernel configs, eBPF
+              monitoring), web application security, and applied Python tooling. Alongside my
+              degree, I completed a Security Analysis internship at Softpool Technologies and teach
+              Python and AI/ML fundamentals part-time at SCEF.
             </p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {[
-                "Cybersecurity",
-                "Artificial Intelligence",
-                "Machine Learning",
-                "Linux",
-                "Systems Programming",
-                "Ethical Hacking",
-                "Software Development",
-                "Future Technologies",
+                "Linux Hardening",
+                "eBPF & AppArmor",
+                "Application Security",
+                "SOC & Recon",
+                "Python & C/C++",
+                "Network Security",
+                "Applied AI / ML",
+                "Technical Instruction",
               ].map((item) => (
                 <li
                   key={item}

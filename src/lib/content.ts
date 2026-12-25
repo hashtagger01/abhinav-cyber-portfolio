@@ -1,7 +1,6 @@
 export const SOCIAL_LINKS = {
   github: "https://github.com/hashtagger01",
-  linkedin: "https://www.linkedin.com/in/abhinav-kumar-linkdin",
-  instagram: "https://www.instagram.com/abhin_avkrai0/",
+  linkedin: "https://www.linkedin.com/in/abhinav-kumar-linkdin/",
   whatsapp:
     "https://wa.me/919289848947?text=Hi%20Abhinav%2C%20I%20found%20your%20portfolio%20and%20wanted%20to%20connect.",
   email: "abhinavkrai0@gmail.com",
@@ -10,7 +9,7 @@ export const SOCIAL_LINKS = {
 export const RESUME_CONFIG = {
   pdfPath: "/resume/abhinav-resume.pdf",
   previewImage: "/resume/abhinav-resume-preview.jpg",
-  downloadName: "Abhinav-Resume.pdf",
+  downloadName: "Abhinav-Kumar-Resume.pdf",
 } as const;
 
 export const PROFILE_IMAGE = "/profile.jpg";
@@ -18,129 +17,71 @@ export const PROFILE_IMAGE = "/profile.jpg";
 export type ProjectSlot = {
   id: string;
   title: string;
-  category: "Cybersecurity" | "AI/ML" | "Hardware" | "Systems" | "Other" | "";
+  category: "Cybersecurity" | "Systems" | "AI/ML" | "RF & Research";
   description: string;
-  status: "COMPLETED" | "IN DEVELOPMENT" | "RESEARCH" | "FUTURE" | "EMPTY";
-  pdfPath: string;
+  status: "SHIPPED" | "ACTIVE" | "COMPLETED";
   link: string;
   linkLabel: string;
+  liveUrl?: string;
   enabled: boolean;
 };
 
 export const PROJECT_SLOTS: ProjectSlot[] = [
   {
     id: "01",
-    title: "Custom Linux Distribution",
+    title: "ArxOS: Hardened Alpine Linux",
     category: "Systems",
     description:
-      "An experimental Linux distribution focused on security, customization and future AI integration.",
-    status: "IN DEVELOPMENT",
-    pdfPath: "/projects/project-01.pdf",
-    link: "",
-    linkLabel: "View Repository",
+      "Custom x86_64 Alpine Linux build enforcing KSPP kernel hardening, AppArmor MAC profiles, an eBPF syscall monitor, and a Unix-socket local LLM daemon.",
+    status: "SHIPPED",
+    link: "https://github.com/hashtagger01/arxos",
+    linkLabel: "GitHub Repo",
     enabled: true,
   },
   {
     id: "02",
-    title: "AI System",
-    category: "AI/ML",
+    title: "Hardened Security Portfolio",
+    category: "Cybersecurity",
     description:
-      "An ongoing project exploring the development of a capable AI system beyond a simple chatbot interface.",
-    status: "RESEARCH",
-    pdfPath: "/projects/project-02.pdf",
-    link: "",
-    linkLabel: "View Project",
+      "Next.js and TypeScript web application configured with strict Content Security Policy, HSTS preload, Permissions-Policy, and URL protocol sanitization.",
+    status: "SHIPPED",
+    link: "https://github.com/hashtagger01/abhinav-cyber-portfolio",
+    linkLabel: "GitHub Repo",
+    liveUrl: "https://abhinav-cyber-portfolio.vercel.app/",
     enabled: true,
   },
   {
     id: "03",
-    title: "Secure AI Operating Environment",
-    category: "Cybersecurity",
+    title: "India Property Intelligence",
+    category: "AI/ML",
     description:
-      "A long-term concept combining a secure Linux environment with intelligent system-level capabilities.",
-    status: "FUTURE",
-    pdfPath: "/projects/project-03.pdf",
-    link: "",
-    linkLabel: "Learn More",
+      "Full-stack FastAPI, Leaflet.js, and XGBoost property price estimator featuring browser geolocation, rate-limited Nominatim reverse geocoding, and security middleware.",
+    status: "COMPLETED",
+    link: "https://github.com/hashtagger01/india-property-intelligence",
+    linkLabel: "GitHub Repo",
     enabled: true,
   },
   {
     id: "04",
-    title: "House Price Prediction",
-    category: "AI/ML",
+    title: "RF Signal & Connectome Benchmark",
+    category: "RF & Research",
     description:
-      "A machine-learning project exploring data preprocessing, visualization and predictive modeling.",
+      "Python utilities pairing an RTL-SDR RF spectrum power logger with a NetworkX degree-preserving directed edge-swap null-topology verifier.",
     status: "COMPLETED",
-    pdfPath: "/projects/project-04.pdf",
-    link: "",
-    linkLabel: "View Project",
+    link: "https://github.com/hashtagger01/connectome_benchmark_project",
+    linkLabel: "GitHub Repo",
     enabled: true,
   },
   {
     id: "05",
-    title: "Reserved",
-    category: "",
-    description: "",
-    status: "EMPTY",
-    pdfPath: "/projects/project-05.pdf",
-    link: "",
-    linkLabel: "View Project",
-    enabled: false,
-  },
-  {
-    id: "06",
-    title: "Reserved",
-    category: "",
-    description: "",
-    status: "EMPTY",
-    pdfPath: "/projects/project-06.pdf",
-    link: "",
-    linkLabel: "View Project",
-    enabled: false,
-  },
-  {
-    id: "07",
-    title: "Reserved",
-    category: "",
-    description: "",
-    status: "EMPTY",
-    pdfPath: "/projects/project-07.pdf",
-    link: "",
-    linkLabel: "View Project",
-    enabled: false,
-  },
-  {
-    id: "08",
-    title: "Reserved",
-    category: "",
-    description: "",
-    status: "EMPTY",
-    pdfPath: "/projects/project-08.pdf",
-    link: "",
-    linkLabel: "View Project",
-    enabled: false,
-  },
-  {
-    id: "09",
-    title: "Reserved",
-    category: "",
-    description: "",
-    status: "EMPTY",
-    pdfPath: "/projects/project-09.pdf",
-    link: "",
-    linkLabel: "View Project",
-    enabled: false,
-  },
-  {
-    id: "10",
-    title: "Reserved",
-    category: "",
-    description: "",
-    status: "EMPTY",
-    pdfPath: "/projects/project-10.pdf",
-    link: "",
-    linkLabel: "View Project",
-    enabled: false,
+    title: "3D Hand-Gesture Controller",
+    category: "AI/ML",
+    description:
+      "Real-time MediaPipe, OpenCV, and pure-NumPy 3D wireframe renderer built for live classroom computer-vision demonstrations at SCEF.",
+    status: "COMPLETED",
+    link: "https://github.com/hashtagger01/scef",
+    linkLabel: "GitHub Repo",
+    enabled: true,
   },
 ];
 
@@ -150,32 +91,38 @@ export const SELECTED_PROJECTS = PROJECT_SLOTS.filter((p) =>
 
 export const SKILL_CATEGORIES = [
   {
-    title: "Cybersecurity",
+    title: "Cybersecurity & Linux",
     skills: [
-      "Network Security",
-      "Linux",
-      "Ethical Hacking",
-      "Security Fundamentals",
-      "Web Security",
+      "Linux (Alpine & Ubuntu)",
+      "AppArmor MAC & sysctl",
+      "eBPF (libbpf)",
+      "Network Recon & VAPT",
+      "Nmap, Wireshark, Burp Suite",
     ],
   },
   {
     title: "Programming",
-    skills: ["Python", "C++", "JavaScript", "HTML", "CSS"],
+    skills: ["Python", "C", "C++", "Bash", "TypeScript / JavaScript", "SQL"],
   },
   {
-    title: "AI / ML",
+    title: "AI / ML & Data",
     skills: [
-      "Python for AI/ML",
-      "NumPy",
-      "Pandas",
-      "Matplotlib",
-      "Machine Learning fundamentals",
+      "Scikit-learn & XGBoost",
+      "NumPy & Pandas",
+      "NetworkX",
+      "OpenCV & MediaPipe",
+      "FastAPI ML Pipelines",
     ],
   },
   {
-    title: "Tools",
-    skills: ["Git", "GitHub", "Linux", "VS Code", "DaVinci Resolve"],
+    title: "Infrastructure & Tools",
+    skills: [
+      "Docker & Docker Compose",
+      "Git & GitHub",
+      "Next.js",
+      "OpenRC & Initramfs",
+      "Metasploit",
+    ],
   },
 ] as const;
 
@@ -189,54 +136,56 @@ export type JourneyItem = {
 
 export const JOURNEY_ITEMS: JourneyItem[] = [
   {
-    period: "Ongoing",
-    title: "AI/ML Python Teacher — Intern",
-    institution: "SCEF Institute",
+    period: "2025 – 2029",
+    title: "B.Tech CSE (Cybersecurity)",
+    institution: "Quantum University, Roorkee (CGPA: 7.86 / 10)",
+    institutionUrl: "https://quantumuniversity.edu.in/",
     description:
-      "Teaching Python and AI/ML fundamentals as an intern — hands-on sessions, practical exercises, and mentoring students through core programming concepts.",
+      "Undergraduate computer science and security coursework focused on Linux internals, defensive security, networking, and systems programming.",
   },
   {
-    period: "Present",
-    title: "B.Tech — Cybersecurity",
-    institution: "Quantum University",
+    period: "Apr 2026 – Present",
+    title: "AI & Python Trainer (Part-Time)",
+    institution: "SCEF Education & Solutions",
+    institutionUrl: "https://scef.in/",
     description:
-      "Building foundational expertise in defensive security, systems thinking, and secure software development.",
+      "Teach Python, C, NumPy, and Pandas through practical coding sessions, debugging drills, and applied classroom demos.",
   },
   {
-    period: "Past",
-    title: "Internship",
+    period: "Jun 2025 – Jul 2025",
+    title: "Cyber Security Analyst Intern",
     institution: "Softpool Technologies",
     description:
-      "Industry internship gaining practical exposure to software development and professional engineering workflows.",
+      "Completed a 1-month Security Analysis internship covering local network reconnaissance, port scanning, authorized web vulnerability testing (SQLi, XSS, misconfigurations), firewall checks, and SSL/TLS review.",
   },
   {
-    period: "Past",
-    title: "B.Tech — CSE (AI/ML)",
-    institution: "Hindustan University",
+    period: "2024 – 2025",
+    title: "B.Tech (Artificial Intelligence) — First Year",
+    institution: "Hindustan University (9.6 GPA)",
     institutionUrl: "https://hindustanuniv.ac.in/",
     description:
-      "Undergraduate program in Computer Science and Engineering with focus on Artificial Intelligence and Machine Learning.",
+      "Completed foundational engineering coursework in Python, data structures, and applied AI projects before specializing in Cybersecurity at Quantum University.",
   },
 ];
 
 export const BUILDING_ITEMS = [
   {
     id: "01",
-    label: "Linux",
+    label: "Kernel & eBPF Hardening",
     description:
-      "Building and learning how operating systems work from the ground up.",
+      "Expanding ArxOS syscall monitoring, AppArmor enforcement profiles, and automated post-boot verification scripts.",
   },
   {
     id: "02",
-    label: "AI",
+    label: "Application Security",
     description:
-      "Exploring how intelligent systems can move beyond traditional chatbot interfaces.",
+      "Practicing defensive web security controls, strict CSP design, input validation, and vulnerability reporting.",
   },
   {
     id: "03",
-    label: "Cybersecurity",
+    label: "Security Tooling in Python & C",
     description:
-      "Developing deeper expertise in defensive security, systems and secure software.",
+      "Writing lightweight network, log-analysis, and RF inspection utilities grounded in real system interfaces.",
   },
 ] as const;
 
@@ -245,7 +194,7 @@ export const NAV_LINKS = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Resume", href: "#resume" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -263,75 +212,105 @@ export type CaseStudy = {
 
 export const CASE_STUDIES: Record<string, CaseStudy> = {
   "01": {
-    problem: "Standard Linux distributions are broad; I wanted a tighter base for security experiments.",
-    goal: "Build a custom distribution focused on security tooling and room for future AI integration.",
-    approach: "Research base system components, package selection, and hardening options.",
-    technologies: ["Linux", "Shell", "System configuration"],
-    securityNotes: "Prioritizing minimal attack surface and controlled package selection.",
-    implementation: "Currently in development — documenting architecture and build steps.",
-    challenges: "Balancing usability with a security-focused minimal setup.",
-    results: "Work in progress.",
-    future: "Continue iteration on base system, tooling, and documentation.",
+    problem:
+      "General-purpose Linux distributions ship large default attack surfaces, background daemons, and unisolated AI wrappers bound to local HTTP ports.",
+    goal: "Build a compact Alpine-based distribution with kernel hardening, Mandatory Access Control, syscall telemetry, and an offline Unix-socket AI service.",
+    approach:
+      "Layered KSPP kernel config flags, runtime sysctl restrictions, AppArmor profiles for Firefox/Nmap/Zenmap/daemons, and a dual-target C eBPF monitor.",
+    technologies: ["C (libbpf)", "Linux Kernel 6.12", "AppArmor", "Bash", "Python", "OpenRC"],
+    securityNotes:
+      "Enforces KASLR, kptr_restrict=2, yama.ptrace_scope=2, unprivileged_bpf_disabled=1, and blocks raw network exposure of the local LLM daemon.",
+    implementation:
+      "Assembles hybrid BIOS/UEFI bootable ISOs via WSL2, Docker, or native Make targets with writable OverlayFS over SquashFS.",
+    challenges:
+      "Fixing initramfs musl dynamic loader dependencies, CRLF shell line-ending issues, and keeping eBPF tracepoint structs BTF-independent.",
+    results:
+      "Produces bootable v0.1.0 ISO images verified with an automated scored security_audit.sh suite (--json and terminal modes).",
+    future:
+      "Expand eBPF connect/socket event decoding and add automated QEMU smoke tests to CI.",
   },
   "02": {
-    problem: "Most AI interfaces stop at chat-style interaction.",
-    goal: "Explore a more capable AI system architecture beyond a simple chatbot.",
-    approach: "Research model integration patterns, tooling, and system boundaries.",
-    technologies: ["Python", "AI/ML fundamentals"],
-    securityNotes: "Considering data handling and safe execution boundaries early.",
-    implementation: "Research and prototyping phase.",
-    challenges: "Scope management while learning core AI system concepts.",
-    results: "Early-stage research project.",
-    future: "Define clearer modules and testable milestones.",
+    problem:
+      "Static portfolio deployments often ship permissive headers, unsafe href targets, and weak DOM overlay isolation.",
+    goal: "Build a fast, accessible security portfolio applying practical browser and HTTP hardening patterns.",
+    approach:
+      "Configured strict response headers in next.config.ts and centralized URL and filename validation helpers in src/lib/security.ts.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "CSP / HSTS"],
+    securityNotes:
+      "Blocks framing via X-Frame-Options: DENY and frame-ancestors 'none', disables object embeds, enforces HSTS preload, and filters non-HTTP(S)/mailto URLs.",
+    implementation:
+      "Uses native App Router static generation with theme persistence and zero tracking scripts enabled by default.",
+    challenges:
+      "Balancing strict Content Security Policy rules with inline theme initialization before first paint.",
+    results: "Deployed cleanly on Vercel with consistent security headers across all routes.",
+    future: "Migrate CSP script policy from unsafe-inline to per-request nonces.",
   },
   "03": {
-    problem: "Secure environments and intelligent tooling are often treated separately.",
-    goal: "Concept for a secure Linux environment with system-level intelligent capabilities.",
-    approach: "Long-term planning around OS security, automation, and controlled AI access.",
-    technologies: ["Linux", "Cybersecurity", "Systems"],
-    securityNotes: "Security-first design is the starting point for this concept.",
-    implementation: "Future project — currently documented as a direction.",
-    challenges: "Requires deeper systems and security knowledge before implementation.",
-    results: "Concept stage.",
-    future: "Break into smaller milestones once foundational skills are in place.",
+    problem:
+      "Property price estimators frequently expose unvalidated CORS policies, store user GPS coordinates, or lack model comparison transparency.",
+    goal: "Create a live geolocation price-estimation app for Indian real estate with a clean API boundary and multi-model evaluation.",
+    approach:
+      "Paired a Leaflet.js browser frontend with a FastAPI service, Nominatim reverse-geocoding LRU cache, and Scikit-learn / XGBoost training scripts.",
+    technologies: ["Python", "FastAPI", "XGBoost", "Scikit-learn", "Leaflet.js"],
+    securityNotes:
+      "Enforces strict CORS methods/headers, X-Frame-Options: DENY, Permissions-Policy geolocation=(self), and avoids persisting user coordinates.",
+    implementation:
+      "Trains and compares Linear Regression, Random Forest, and XGBoost on the Bengaluru House Price dataset and serves predictions via REST endpoints.",
+    challenges:
+      "Respecting Nominatim's 1 req/sec rate limit without degrading interactive map responsiveness.",
+    results:
+      "Working end-to-end API and UI with MAE, RMSE, R2, and RMSPE evaluation reporting.",
+    future: "Expand training datasets beyond Bengaluru and add neighborhood amenity features.",
   },
   "04": {
-    problem: "Need practical experience with ML workflow from raw data to prediction.",
-    goal: "Build a house price prediction model with clear preprocessing and evaluation.",
-    approach: "Dataset cleaning, visualization, model training, and result review.",
-    technologies: ["Python", "Pandas", "Matplotlib", "Scikit-learn basics"],
-    securityNotes: "Not security-focused; used as a structured ML learning exercise.",
-    implementation: "Completed as an experimental academic-style project.",
-    challenges: "Feature selection and understanding model limitations on small datasets.",
-    results: "Working experimental pipeline — not production-grade.",
-    future: "Improve evaluation methodology and try additional models.",
+    problem:
+      "Evaluating connectome reservoir networks requires verifying degree-preserving null controls, while RF prototyping needs reliable IQ power logging.",
+    goal: "Build lightweight verification and RF signal-sampling scripts in Python.",
+    approach:
+      "Used networkx.directed_edge_swap to validate degree preservation and pyrtlsdr to sample 4096-point IQ buffers for dB power estimation.",
+    technologies: ["Python", "NetworkX", "NumPy", "RTL-SDR"],
+    securityNotes: "Supports hardware-level RF spectrum observation without modifying transmitted frames.",
+    implementation:
+      "Organized into standalone benchmark and sensor scripts accompanied by a literature comparison evidence table.",
+    challenges: "Handling Windows DLL path loading for librtlsdr via os.add_dll_directory.",
+    results: "Verifies exact sorted in-degree invariance across rewired topologies and logs real-time dB power.",
+    future: "Add FFT waterfall plotting and unit tests for graph edge-swap invariants.",
+  },
+  "05": {
+    problem:
+      "Students learning Python and NumPy often find abstract matrix math disconnected from visual feedback.",
+    goal: "Build an interactive 3D wireframe controller driven purely by webcam hand gestures without heavy game engines.",
+    approach:
+      "Combined MediaPipe hand landmark detection with pure-NumPy 3D perspective projection and two-pass OpenCV neon wireframe rendering.",
+    technologies: ["Python", "OpenCV", "MediaPipe", "NumPy"],
+    securityNotes: "Runs completely offline on the local webcam feed without uploading video frames.",
+    implementation:
+      "Maps finger counts (0-5) to six 3D geometries, pinch distance normalized by palm size to scale, and palm tilt to Z-axis roll.",
+    challenges: "Reducing landmark jitter and normalizing scale across changing camera distances.",
+    results: "Used in live SCEF training sessions to demonstrate coordinate math and computer vision.",
+    future: "Add gesture smoothing presets and configurable color palettes.",
   },
 };
 
 export const FAQ_ITEMS = [
   {
-    question: "What does Abhinav focus on?",
+    question: "What roles is Abhinav targeting?",
     answer:
-      "Cybersecurity, with active interest in AI/ML, Linux, systems programming, and secure software development.",
+      "Cybersecurity, SOC Analyst, Application Security, and Linux/Security Engineering internships where Python, C, Linux hardening, and defensive tooling intersect.",
   },
   {
-    question: "What technologies does he work with?",
+    question: "What is his strongest technical project?",
     answer:
-      "Python, C++, JavaScript, HTML/CSS, Linux, Git, and common AI/ML libraries such as NumPy and Pandas.",
+      "ArxOS, a custom Alpine-based Linux distribution implementing KSPP kernel configs, sysctl hardening, AppArmor profiles, an eBPF syscall monitor in C, and an automated audit script.",
   },
   {
-    question: "Is he available for internships or projects?",
+    question: "What practical security experience does he have?",
     answer:
-      "Yes — open to internships, collaborations, and technical projects related to security, AI/ML, or systems work.",
+      "Completed a Security Analysis internship at Softpool Technologies covering local network reconnaissance, port scanning, web vulnerability testing (SQLi, XSS), and firewall/SSL review, alongside teaching Python and AI/ML at SCEF.",
   },
   {
-    question: "What cybersecurity areas interest him?",
+    question: "What core technologies does he work with?",
     answer:
-      "Network security fundamentals, Linux hardening, web security basics, ethical hacking concepts, and defensive security.",
-  },
-  {
-    question: "What is he currently building?",
-    answer:
-      "Linux/systems learning, AI experimentation beyond basic chat interfaces, and deeper defensive security practice.",
+      "Python, C, C++, Bash, TypeScript, Linux (Alpine/Ubuntu), AppArmor, eBPF (libbpf), Nmap, Wireshark, Burp Suite, Docker, FastAPI, and Next.js.",
   },
 ] as const;

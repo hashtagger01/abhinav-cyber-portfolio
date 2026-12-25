@@ -7,85 +7,80 @@ import { BlurTextSection } from "@/components/BlurText";
 import { ProjectModal } from "@/components/ProjectModal";
 import { PROJECT_SLOTS, type ProjectSlot } from "@/lib/content";
 import { useInView } from "@/hooks/useInView";
-import { downloadFile, cn } from "@/lib/utils";
+import { sanitizeHref } from "@/lib/security";
 
 export function Projects() {
   const { ref, inView } = useInView<HTMLElement>();
   const [active, setActive] = useState<ProjectSlot | null>(null);
-
-  const openProject = (project: ProjectSlot) => {
-    if (!project.enabled) return;
-    downloadFile(project.pdfPath, `${project.title.replace(/\s+/g, "-")}.pdf`);
-    setActive(project);
-  };
 
   return (
     <>
       <section id="projects" ref={ref} className="border-b border-[var(--border)] py-24 md:py-32">
         <div className="section-container">
           <BlurTextSection
-            text="MY PROJECTS"
+            text="ALL PROJECTS"
             as="h2"
             className="text-3xl font-semibold tracking-tight md:text-5xl"
             id="projects-heading"
           />
           <p className="mt-4 max-w-3xl text-[var(--muted)]">
-            Cybersecurity, AI/ML, hardware, and systems work across security, AI, and Linux.
+            Public repositories spanning Linux hardening, web security, Python tooling, and ML pipelines.
           </p>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {PROJECT_SLOTS.map((project, index) => (
-              <motion.div
-                key={project.id}
-                className={cn(
-                  "group relative min-h-[180px] border p-5 transition duration-500",
-                  project.enabled
-                    ? "border-[var(--border)] bg-[rgba(255,255,255,0.02)] hover:-translate-y-1 hover:border-[var(--accent)]/40"
-                    : "border-dashed border-[var(--border)] bg-transparent opacity-40",
-                )}
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.04 }}
-              >
-                {project.enabled ? (
-                  <button
-                    type="button"
-                    onClick={() => openProject(project)}
-                    className="h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                    aria-label={`Open project ${project.title}`}
-                  >
-                    <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent)]">
-                      {project.id}
-                    </p>
-                    <h3 className="mt-3 text-base font-semibold leading-snug">{project.title}</h3>
-                    {project.category && (
-                      <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--muted)]">
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {PROJECT_SLOTS.filter((p) => p.enabled).map((project, index) => {
+              const safeRepo = sanitizeHref(project.link);
+              return (
+                <motion.article
+                  key={project.id}
+                  className="group flex flex-col justify-between border border-[var(--border)] bg-[rgba(255,255,255,0.02)] p-6 transition duration-500 hover:-translate-y-1 hover:border-[var(--accent)]/40"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.5, delay: index * 0.05 }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent)]">
+                        {project.id}
+                      </p>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
                         {project.category}
                       </p>
-                    )}
-                    <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-[var(--muted)]">
+                    </div>
+                    <h3 className="mt-3 text-lg font-semibold leading-snug">{project.title}</h3>
+                    <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
                       {project.description}
                     </p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-4">
+                    <button
+                      type="button"
+                      onClick={() => setActive(project)}
+                      className="min-h-[32px] font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                    >
+                      Details
+                    </button>
                     <Link
                       href={`/projects/${project.id}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="mt-4 inline-block text-[10px] uppercase tracking-[0.16em] text-[var(--accent)] hover:underline"
+                      className="inline-flex min-h-[32px] items-center font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                     >
-                      Case study
+                      Case Study
                     </Link>
-                  </button>
-                ) : (
-                  <div aria-hidden="true">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--muted)]">
-                      {project.id}
-                    </p>
-                    <p className="mt-6 font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--muted)]">
-                      Coming soon
-                    </p>
+                    {safeRepo && (
+                      <a
+                        href={safeRepo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[32px] items-center font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)] hover:text-[var(--accent-green)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                      >
+                        GitHub →
+                      </a>
+                    )}
                   </div>
-                )}
-              </motion.div>
-            ))}
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>
