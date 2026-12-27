@@ -69,6 +69,12 @@ export function StructuredData() {
           datePublished: paper.publicationDate,
           author: { "@id": personId },
           publisher: { "@id": personId },
+          ...(paper.doi
+            ? {
+                identifier: `https://doi.org/${paper.doi}`,
+                sameAs: paper.zenodoUrl ?? `https://doi.org/${paper.doi}`,
+              }
+            : {}),
         },
       })),
       ...PROJECT_SLOTS.filter((p) => p.enabled).map((project, idx) => ({

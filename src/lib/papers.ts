@@ -44,6 +44,8 @@ export const PAPERS: PaperItem[] = [
     type: "Technical Preprint & Architecture Review",
     pdfPath: "/papers/arxos-technical-review-paper.pdf",
     repoUrl: "https://github.com/hashtagger01/arxos",
+    doi: "10.5281/zenodo.25680227",
+    zenodoUrl: "https://zenodo.org/records/25680227",
     licenseCode: "GPLv3",
     licensePaper: "CC BY 4.0",
     keywords: [
@@ -95,12 +97,12 @@ export const PAPERS: PaperItem[] = [
   title        = {{ArxOS}: Architecture, Security Hardening Review, and Offline {AI} Subsystem Design of a Minimal Alpine-Based {Linux} Distribution},
   year         = {2026},
   month        = dec,
-  institution  = {Quantum University, Roorkee},
-  note         = {Technical Preprint v0.1.0},
-  url          = {https://abhinav-cyber-portfolio.vercel.app/papers/arxos-architecture-review},
-  howpublished = {\\url{https://github.com/hashtagger01/arxos}}
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25680227},
+  url          = {https://doi.org/10.5281/zenodo.25680227},
+  note         = {Technical Preprint v0.1.0 · Quantum University, Roorkee}
 }`,
-    apa: "Kumar, A. (2026). ArxOS: Architecture, security hardening review, and offline AI subsystem design of a minimal Alpine-based Linux distribution (Technical Preprint v0.1.0). Quantum University, Roorkee. https://abhinav-cyber-portfolio.vercel.app/papers/arxos-architecture-review",
+    apa: "Kumar, A. (2026). ArxOS: Architecture, security hardening review, and offline AI subsystem design of a minimal Alpine-based Linux distribution (Technical Preprint v0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25680227",
   },
 ];
 

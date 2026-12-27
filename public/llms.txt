@@ -10,6 +10,7 @@
 
 ## Published Technical Preprint / Review Paper
 - [ArxOS: Architecture, Security Hardening Review, and Offline AI Subsystem Design of a Minimal Alpine-Based Linux Distribution](https://abhinav-cyber-portfolio.vercel.app/papers/arxos-architecture-review)
+- DOI (Zenodo): https://doi.org/10.5281/zenodo.25680227
 - Full-text PDF: https://abhinav-cyber-portfolio.vercel.app/papers/arxos-technical-review-paper.pdf
 - Source Repository (GPLv3): https://github.com/hashtagger01/arxos
 
