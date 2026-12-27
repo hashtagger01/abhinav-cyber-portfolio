@@ -1,13 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { BlurTextSection } from "@/components/BlurText";
+import { InteractiveScene3D } from "@/components/InteractiveScene3D";
 import { ReactiveGrid } from "@/components/ReactiveGrid";
 import { ProjectModal } from "@/components/ProjectModal";
 import { SELECTED_PROJECTS, type ProjectSlot } from "@/lib/content";
+import { getScene3DConfig } from "@/lib/models3d";
 import { useInView } from "@/hooks/useInView";
 import { cn } from "@/lib/utils";
 import { sanitizeHref } from "@/lib/security";
@@ -55,17 +56,21 @@ export function SelectedProjects() {
                   transition={{ duration: 0.6, delay: index * 0.08 }}
                 >
                   <div>
-                    {project.visualImage && (
-                      <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden border border-[var(--border)] bg-[#050505]">
-                        <Image
-                          src={project.visualImage}
-                          alt={project.visualAlt ?? project.title}
-                          fill
-                          className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                          sizes="(max-width: 768px) 100vw, 45vw"
-                        />
-                      </div>
-                    )}
+                    {(() => {
+                      const sceneCfg = getScene3DConfig(project.id);
+                      if (!sceneCfg) return null;
+                      return (
+                        <div className="mb-5">
+                          <InteractiveScene3D
+                            config={sceneCfg}
+                            heightClass="aspect-[16/10]"
+                            showInspector
+                            allowExpand
+                            compact
+                          />
+                        </div>
+                      );
+                    })()}
                     <div className="flex items-start justify-between gap-4">
                       <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent)]">
                         Project {project.id} · {project.category}

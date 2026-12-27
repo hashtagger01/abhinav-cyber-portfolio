@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
-function buildContentSecurityPolicy() {
+function buildContentSecurityPolicy(frameAncestors: "'none'" | "'self'" = "'none'") {
   const scriptSrc = [
     "'self'",
     "'unsafe-inline'",
@@ -25,17 +25,17 @@ function buildContentSecurityPolicy() {
     "img-src 'self' data: blob:",
     "font-src 'self' https://fonts.gstatic.com",
     `connect-src ${connectSrc.join(" ")}`,
-    "frame-ancestors 'none'",
+    "frame-src 'self'",
+    `frame-ancestors ${frameAncestors}`,
     "base-uri 'self'",
     "form-action 'self' mailto:",
     "object-src 'none'",
   ].join("; ");
 }
 
-const securityHeaders = [
+const baseHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "X-Frame-Options", value: "DENY" },
   {
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
@@ -48,9 +48,23 @@ const securityHeaders = [
         },
       ]
     : []),
+];
+
+const securityHeaders = [
+  ...baseHeaders,
+  { key: "X-Frame-Options", value: "DENY" },
   {
     key: "Content-Security-Policy",
-    value: buildContentSecurityPolicy(),
+    value: buildContentSecurityPolicy("'none'"),
+  },
+];
+
+const pdfHeaders = [
+  ...baseHeaders,
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  {
+    key: "Content-Security-Policy",
+    value: buildContentSecurityPolicy("'self'"),
   },
 ];
 
@@ -59,7 +73,10 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      { source: "/papers/:path*.pdf", headers: pdfHeaders },
+    ];
   },
   async redirects() {
     return [

@@ -1,4 +1,5 @@
-import { PROFILE_IMAGE, SOCIAL_LINKS } from "@/lib/content";
+import { PROFILE_IMAGE, PROJECT_SLOTS, SOCIAL_LINKS } from "@/lib/content";
+import { PAPERS } from "@/lib/papers";
 import { getSiteUrl, SITE } from "@/lib/site";
 
 export function StructuredData() {
@@ -50,6 +51,43 @@ export function StructuredData() {
     publisher: { "@id": personId },
   };
 
+  // Explicit ItemList declaring Abhinav Kumar as canonical author & publisher of all projects + paper
+  const catalog = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `Published Software Projects & Research by ${SITE.name}`,
+    numberOfItems: PROJECT_SLOTS.filter((p) => p.enabled).length + PAPERS.length,
+    itemListElement: [
+      ...PAPERS.map((paper, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "ScholarlyArticle",
+          name: paper.title,
+          headline: paper.title,
+          url: `${siteUrl}/papers/${paper.slug}`,
+          datePublished: paper.publicationDate,
+          author: { "@id": personId },
+          publisher: { "@id": personId },
+        },
+      })),
+      ...PROJECT_SLOTS.filter((p) => p.enabled).map((project, idx) => ({
+        "@type": "ListItem",
+        position: PAPERS.length + idx + 1,
+        item: {
+          "@type": "SoftwareSourceCode",
+          name: project.title,
+          description: project.description,
+          url: `${siteUrl}/projects/${project.slug}`,
+          codeRepository: project.link,
+          author: { "@id": personId },
+          creator: { "@id": personId },
+          publisher: { "@id": personId },
+        },
+      })),
+    ],
+  };
+
   return (
     <>
       <script
@@ -59,6 +97,10 @@ export function StructuredData() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(catalog) }}
       />
     </>
   );

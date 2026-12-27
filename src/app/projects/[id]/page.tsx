@@ -3,8 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { InteractiveScene3D } from "@/components/InteractiveScene3D";
 import { MagneticButton } from "@/components/MagneticButton";
 import { CASE_STUDIES, PROJECT_SLOTS } from "@/lib/content";
+import { getScene3DConfig } from "@/lib/models3d";
 import { getSiteUrl, SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ id: string }> };
@@ -72,13 +74,23 @@ export default async function CaseStudyPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     name: project.title,
+    alternateName: project.id === "01" ? ["ArxOS", "ArxOS Linux", "ArxOS v0.1.0"] : undefined,
     description: project.description,
     url: pageUrl,
     mainEntityOfPage: pageUrl,
     codeRepository: project.link,
     programmingLanguage: caseStudy.technologies,
     author: { "@id": `${siteUrl}/#person`, "@type": "Person", name: SITE.name },
-    keywords: [project.category, ...caseStudy.technologies].join(", "),
+    creator: { "@id": `${siteUrl}/#person`, "@type": "Person", name: SITE.name },
+    publisher: { "@id": `${siteUrl}/#person`, "@type": "Person", name: SITE.name },
+    copyrightHolder: { "@id": `${siteUrl}/#person`, "@type": "Person", name: SITE.name },
+    ...(project.id === "01"
+      ? {
+          license: "https://www.gnu.org/licenses/gpl-3.0.html",
+          citation: `${siteUrl}/papers/arxos-architecture-review`,
+        }
+      : {}),
+    keywords: [project.category, ...caseStudy.technologies, SITE.name].join(", "),
   };
 
   const sections = [
@@ -109,19 +121,53 @@ export default async function CaseStudyPage({ params }: Props) {
         <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">{project.title}</h1>
         <p className="mt-4 text-[var(--muted)]">{project.description}</p>
 
-        {project.visualImage && (
-          <figure className="mt-8 overflow-hidden border border-[var(--border)] bg-[#050505]">
-            <div className="relative aspect-[16/10] w-full">
-              <Image
-                src={project.visualImage}
-                alt={project.visualAlt ?? project.title}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 768px"
-              />
-            </div>
-          </figure>
+        {(() => {
+          const sceneCfg = getScene3DConfig(project.id);
+          if (sceneCfg) {
+            return (
+              <div className="mt-8">
+                <InteractiveScene3D
+                  config={sceneCfg}
+                  eager
+                  heightClass="h-[320px] sm:h-[380px]"
+                  showInspector
+                  allowExpand
+                />
+              </div>
+            );
+          }
+          if (project.visualImage) {
+            return (
+              <figure className="mt-8 overflow-hidden border border-[var(--border)] bg-[#050505]">
+                <div className="relative aspect-[16/10] w-full">
+                  <Image
+                    src={project.visualImage}
+                    alt={project.visualAlt ?? project.title}
+                    fill
+                    priority
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 768px"
+                  />
+                </div>
+              </figure>
+            );
+          }
+          return null;
+        })()}
+
+        {project.id === "01" && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border border-[var(--accent-green)]/35 bg-[var(--accent-green)]/5 px-4 py-3">
+            <p className="text-xs text-[var(--muted)]">
+              <strong className="text-[var(--accent-green)]">Technical Review Preprint:</strong>{" "}
+              Read the full architecture &amp; security audit paper (PDF + BibTeX).
+            </p>
+            <Link
+              href="/papers/arxos-architecture-review"
+              className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent-green)] hover:underline"
+            >
+              Read Preprint →
+            </Link>
+          </div>
         )}
 
         <dl className="mt-10 space-y-6">

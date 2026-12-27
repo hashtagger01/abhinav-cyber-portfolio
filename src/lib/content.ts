@@ -413,10 +413,10 @@ export const BUILDING_ITEMS = [
 
 export const NAV_LINKS = [
   { label: "About", href: "#about" },
+  { label: "Projects", href: "#selected-projects" },
+  { label: "Research", href: "#research" },
   { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Certs", href: "#certifications" },
   { label: "Resume", href: "#resume" },
   { label: "Contact", href: "#contact" },
 ] as const;
