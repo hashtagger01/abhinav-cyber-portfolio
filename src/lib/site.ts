@@ -62,7 +62,9 @@ export const SITE = {
   location: "Roorkee, Uttarakhand, India",
   ogImage: "/opengraph-image",
   gaId: process.env.NEXT_PUBLIC_GA_ID ?? "",
-  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
+  googleVerification:
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ??
+    "Xynx__d8UQ5Ray7yR0YzPaWYFkxE_Uk6tyOzwJSoOFo",
 } as const;
 
 export type ThemePreference = "dark" | "light" | "system";
